@@ -23,14 +23,12 @@ def classification(name: str, goal_value:int) -> ItemClassification:
     for_full_moon = ItemClassification.progression if goal_value > 1 else ItemClassification.filler
 
     
-    if name in ['Page: Castle Power Mechanism', 'Moon Fragment']:
+    if name in ['Page: Castle Power Mechanism', 'Moon Fragment', 'Crown Emblem', 'Sky Emblem', 'Sea Emblem', 'Earth Emblem']:
         return ItemClassification.progression
     if 'Page: Chest' in name:
-        return for_the_end
+        return ItemClassification.progression
     if name.endswith('Relic'):
         return for_full_moon
-    if 'Emblem' in name:
-        return for_the_end
     for col in ORB_COLOURS:
         if name.startswith(f'{col} Orb'):
             return for_full_moon

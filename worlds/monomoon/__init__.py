@@ -84,7 +84,8 @@ class MonomoonWorld(World):
 
         self.add_event(moon_region, "Fix Moon")
         self.add_event(shrine_region, "The End")
-        self.add_event(statue_region, "Full Moon")
+        if self.options.goal.value == 2:
+            self.add_event(statue_region, "Full Moon")
 
     def get_filler_item_name(self) -> str:
         return "Nothing"
@@ -136,9 +137,6 @@ class MonomoonWorld(World):
 
         # Sky Ruins
         self.set_rule(self.get_location('Sky Ruins Quill (19,16)'), HasAll(
-                "Sky Emblem",
-                "Sea Emblem",
-                "Earth Emblem",
                 "Crown Emblem"
             )
         )
@@ -169,21 +167,22 @@ class MonomoonWorld(World):
         # Crown Relic
         self.set_rule(self.get_location('Crown Relic'), Has('The End'))
        
-        self.set_rule(self.get_location("Full Moon"), Has('Skull Relic')
-            & Has('Amulet Relic')
-            & Has('Fruit Relic')
-            & Has('Mirror Relic')
-            & Has('Hourglass Relic')
-            & Has('Wand Relic')
-            & Has('Scales Relic')
-            & Has('Crown Relic')
-            & Has("Yellow Orb", 7)
-            & Has("Green Orb", 7)
-            & Has("Red Orb", 7)
-            & Has("Blue Orb", 7)
-            & Has("Map")
-            & Has("Map Markers")
-        )
+        if self.options.goal.value == 2:
+            self.set_rule(self.get_location("Full Moon"), Has('Skull Relic')
+                & Has('Amulet Relic')
+                & Has('Fruit Relic')
+                & Has('Mirror Relic')
+                & Has('Hourglass Relic')
+                & Has('Wand Relic')
+                & Has('Scales Relic')
+                & Has('Crown Relic')
+                & Has("Yellow Orb", 7)
+                & Has("Green Orb", 7)
+                & Has("Red Orb", 7)
+                & Has("Blue Orb", 7)
+                & Has("Map")
+                & Has("Map Markers")
+            )
 
         goal_event = ["Fix Moon", "The End", "Full Moon"][self.options.goal.value]
         self.set_completion_rule(Has(goal_event))
