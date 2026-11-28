@@ -77,18 +77,26 @@ class MonomoonWorld(World):
         my_location_count = len(self.multiworld.get_unfilled_locations(self.player))
         self.multiworld.itempool += [self.create_filler() for _ in range(my_location_count - my_item_count)]
 
+        # Events
+        moon_region = self.get_region("Everything")  # TODO: region based logic
+        shrine_region = self.get_region("Everything")
+        statue_region = self.get_region("Everything")
+
+        self.add_event(moon_region, "Fix Moon")
+        self.add_event(shrine_region, "The End")
+        self.add_event(statue_region, "Full Moon")
+
     def get_filler_item_name(self) -> str:
         return "Nothing"
 
     def create_item(self, name: str) -> Item:
         return MonomoonItem(name, classification(name, self.options.goal.value), item_name_to_id[name], self.player)
 
-    def add_event(self, region, name, rule):
+    def add_event(self, region, name):
         loc = MonomoonLocation(self.player, name, None, region)
         loc.place_locked_item(MonomoonItem(
             name, ItemClassification.progression, None, self.player))
         region.locations.append(loc)
-        self.set_rule(loc, rule)
 
     def set_rules(self) -> None:
 
@@ -136,51 +144,46 @@ class MonomoonWorld(World):
         )
 
         # Endings
-        goal = self.options.goal.value
-        moon_region = self.get_region("Everything")  # TODO: region based logic
-        shrine_region = self.get_region("Everything")
-        statue_region = self.get_region("Everything")
 
-        self.add_event(moon_region, "Fix Moon", Has("Moon Fragment", 4) & (HasAll('Map Markers', 'Map') | Has('Lyre')))
-        
+        self.set_rule(self.get_location("Fix Moon"), Has("Moon Fragment", 4) & (HasAll('Map Markers', 'Map') | Has('Lyre')))
         # Scales Relic
         self.set_rule(self.get_location('Scales Relic'), HasAll('Map Markers', 'Map', 'Fix Moon'))
         # Crown Emblem
         self.set_rule(self.get_location('Fix Moon Reward'), Has('Fix Moon'))
 
-        if goal > 0:
-            self.add_event(shrine_region, "The End", HasAll(
-                    "Fix Moon",
-                    "Sky Emblem",
-                    "Sea Emblem",
-                    "Earth Emblem",
-                    "Crown Emblem",
-                    "Lyre",
-                    "Map Markers",
-                    "Map",
-                    "Page: Chest Two-Button Door",
-                    "Page: Chest Repel Stone",
-                    "Page: Chest Diamonds Wall",
-                    "Page: Chest Ritual Bed",
-                )
+        self.set_rule(self.get_location("The End"), HasAll(
+                "Sky Emblem",
+                "Sea Emblem",
+                "Earth Emblem",
+                "Crown Emblem",
+                "Lyre",
+                "Map Markers",
+                "Map",
+                "Page: Chest Two-Button Door",
+                "Page: Chest Repel Stone",
+                "Page: Chest Diamonds Wall",
+                "Page: Chest Ritual Bed",
             )
-        if goal > 1:
-            self.add_event(statue_region, "Full Moon", Has("The End")
-                           & Has('Skull Relic')
-                           & Has('Amulet Relic')
-                           & Has('Fruit Relic')
-                           & Has('Mirror Relic')
-                           & Has('Hourglass Relic')
-                           & Has('Wand Relic')
-                           & Has('Scales Relic')
-                           & Has('Crown Relic')
-                           & Has("Yellow Orb", 7)
-                           & Has("Green Orb", 7)
-                           & Has("Red Orb", 7)
-                           & Has("Blue Orb", 7)
-                           & Has("Map")
-                           & Has("Map Markers")
-                           )
+        )
+
+        # Crown Relic
+        self.set_rule(self.get_location('Crown Relic'), Has('The End'))
+       
+        self.set_rule(self.get_location("Full Moon"), Has('Skull Relic')
+            & Has('Amulet Relic')
+            & Has('Fruit Relic')
+            & Has('Mirror Relic')
+            & Has('Hourglass Relic')
+            & Has('Wand Relic')
+            & Has('Scales Relic')
+            & Has('Crown Relic')
+            & Has("Yellow Orb", 7)
+            & Has("Green Orb", 7)
+            & Has("Red Orb", 7)
+            & Has("Blue Orb", 7)
+            & Has("Map")
+            & Has("Map Markers")
+        )
 
         goal_event = ["Fix Moon", "The End", "Full Moon"][self.options.goal.value]
         self.set_completion_rule(Has(goal_event))
