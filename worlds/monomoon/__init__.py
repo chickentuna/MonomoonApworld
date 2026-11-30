@@ -115,7 +115,7 @@ class MonomoonWorld(World):
         # Beyond City Entrance
         self.set_rule(self.get_location('City Quill (27,9)'), HasAll('Map Markers', 'Map'))
         self.set_rule(self.get_location('Cavern Green Orb (28,12)'), HasAll('Map Markers', 'Map'))
-        self.set_rule(self.get_location('Rabbit Telescope'), HasAll('Map Markers', 'Map'))
+        self.set_rule(self.get_location('City Telescope'), HasAll('Map Markers', 'Map'))
         self.set_rule(self.get_location('Hourglass Relic'), HasAll('Map Markers', 'Map'))
         self.set_rule(self.get_location('City Red Orb (28,5)'), HasAll('Map Markers', 'Map'))
         self.set_rule(self.get_location('City Quill (27,3)'), HasAll('Map Markers', 'Map'))
@@ -168,7 +168,7 @@ class MonomoonWorld(World):
         )
 
         # Crown Relic
-        self.set_rule(self.get_location('Crown Relic'), Has('The End'))
+        self.set_rule(self.get_location('Complete Crown Constellation'), Has('The End'))
        
         if self.options.goal.value == 2:
             self.set_rule(self.get_location("Full Moon"), Has('Skull Relic')
