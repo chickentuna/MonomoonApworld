@@ -4,7 +4,7 @@ from worlds.AutoWorld import WebWorld, World
 from .constants import GAME_NAME, pickups_csv
 from .items import MonomoonItem, classification, item_name_to_id, item_name_groups, ABILITIES
 from .locations import MonomoonLocation, location_name_to_id, pickup_locations, checkpoints
-from .options import MonomoonOptions
+from .options import MonomoonOptions, Goal
 from rule_builder.rules import Has, HasAll
 from rule_builder.options import OptionFilter
 
@@ -166,7 +166,7 @@ class MonomoonWorld(World):
         # Crown Relic
         self.set_rule(self.get_location('Complete Crown Constellation'), Has('The End'))
        
-        if self.options.goal.value == 2:
+        if self.options.goal.value == Goal.option_full_moon:
             self.set_rule(self.get_location("Full Moon"), Has('Skull Relic')
                 & Has('Amulet Relic')
                 & Has('Fruit Relic')
