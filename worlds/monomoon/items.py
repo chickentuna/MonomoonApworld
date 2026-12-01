@@ -58,5 +58,6 @@ item_name_groups = {
     "Orbs": ["Yellow Orb", "Red Orb", 'Blue Orb', 'Green Orb'],
     "Pages": [name for name in item_name_to_id if name.startswith('Page: ')],
     "Relics": [name for name in item_name_to_id if not name.startswith('Page: ') and name.endswith('Relic')],
-    "Emblems": [name for name in item_name_to_id if not name.startswith('Page: ') and name.endswith('Emblem')]
+    "Emblems": [name for name in item_name_to_id if not name.startswith('Page: ') and name.endswith('Emblem')],
+    "Abilities": [name for name in item_name_to_id if name.startswith('Ability:')],
 }
