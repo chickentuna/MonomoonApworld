@@ -81,8 +81,7 @@ class MonomoonWorld(World):
 
         self.add_event(moon_region, "Fix Moon")
         self.add_event(shrine_region, "The End")
-        if self.options.goal.value == 2:
-            self.add_event(statue_region, "Full Moon")
+        self.add_event(statue_region, "Full Moon")
 
     def get_filler_item_name(self) -> str:
         return "Nothing"
