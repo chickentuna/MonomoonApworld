@@ -2,7 +2,7 @@ from BaseClasses import Item, ItemClassification, Region, Tutorial
 from worlds.AutoWorld import WebWorld, World
 
 from .constants import GAME_NAME, pickups_csv
-from .items import MonomoonItem, classification, item_name_to_id, item_name_groups
+from .items import MonomoonItem, classification, item_name_to_id, item_name_groups, pickups, checkpoints
 from .locations import MonomoonLocation, location_name_to_id
 from .options import MonomoonOptions, GateMovementMechanics
 from rule_builder.rules import Has, HasAll
@@ -60,9 +60,12 @@ class MonomoonWorld(World):
     def create_regions(self) -> None:
         entrance = self.create_region("Entrance")
         everything = self.create_region("Everything")
-        for name, loc_id in location_name_to_id.items():
-            everything.locations.append(MonomoonLocation(
-                self.player, name, loc_id, everything))
+        for name, loc_id in pickups.items():
+            everything.locations.append(MonomoonLocation(self.player, name, loc_id, everything))
+        if options.CheckpointSanity.value:
+            for name, loc_id in checkpoints.items():
+                everything.locations.append(MonomoonLocation(self.player, name, loc_id, everything))
+        
         entrance.connect(everything)
 
     def create_items(self) -> None:
