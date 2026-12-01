@@ -47,7 +47,7 @@ class MonomoonWorld(World):
             "goal",
             # "random_start_location",
             # "gate_movement_mechanics",
-            # "checkpoint_sanity",
+            "checkpoint_sanity",
             "moon_script_only",
             "start_with_map"
         )

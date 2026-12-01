@@ -36,11 +36,10 @@ class GateMovementMechanics(DefaultOnToggle):
     display_name = "Gate movement mechanics"
     visibility = Visibility.none
 
-class CheckpointSanity(Toggle):
-    """TODO: Each checkpoint is a location.
+class CheckpointSanity(DefaultOnToggle):
+    """Each checkpoint is a location.
     """
     display_name = "Checkpointsanity"
-    visibility = Visibility.none
 
 class MoonScriptOnly(Toggle):
     """Archipelago popups are all written in the game's alphabet. Non-alpha falls back on regular font.

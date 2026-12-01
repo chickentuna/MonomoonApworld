@@ -7,6 +7,8 @@ import pkgutil
 # load from csv, copied from the google sheet
 stream = pkgutil.get_data(__name__, "data/pickups.csv").decode("utf-8-sig")
 pickups_csv: List[List[str]] = list(csv.reader(stream.splitlines(), delimiter='\t'))
+stream = pkgutil.get_data(__name__, "data/checkpoints.csv").decode("utf-8-sig")
+checkpoints_csv: List[List[str]] = list(csv.reader(stream.splitlines(), delimiter='\t'))
 
 @dataclass
 class RawCollectible:
