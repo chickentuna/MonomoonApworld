@@ -20,11 +20,6 @@ class RandomStartLocation(DefaultOnToggle):
     display_name = "Random Start Location"
     visibility = Visibility.none
 
-class RandomStartLocation(DefaultOnToggle):
-    """TODO: Pick a random checkpoint as your start location if it can garantee world completion."""
-    display_name = "Random Start Location"
-    visibility = Visibility.none
-
 class ShuffleAbilities(DefaultOnToggle):
     """Adds knowledge-gated movement mechanics into the pool. These include:
         - Rolling (can be progressive to unlock bonking off walls and smashing cracks)
