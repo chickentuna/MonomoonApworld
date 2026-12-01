@@ -46,6 +46,12 @@ class StartWithMap(DefaultOnToggle):
     """
     display_name = "Start with map"
 
+class ProgressiveRoll(DefaultOnToggle):
+    """ Adds three Progressive Roll items to the pool. One unlocks rolling, the next unlocks bonking off a wall, the third unlocks smashing breakable walls.
+    Has no effect if "Shuffle movement abilities" is off.
+    """
+    display_name = "Progressive roll"
+
 @dataclass
 class MonomoonOptions(PerGameCommonOptions):
     goal: Goal
@@ -54,3 +60,4 @@ class MonomoonOptions(PerGameCommonOptions):
     random_start_location: RandomStartLocation
     shuffle_abilities: ShuffleAbilities
     checkpoint_sanity: CheckpointSanity
+    progressive_roll: ProgressiveRoll
