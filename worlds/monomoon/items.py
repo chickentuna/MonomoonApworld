@@ -4,6 +4,15 @@ from BaseClasses import Item, ItemClassification
 from .constants import GAME_NAME, ORB_COLOURS, pickups_csv
 
 FILLER_NAME = "Nothing"
+ABILITIES = {
+    12000: 'Ability: Dizzy',
+    12001: 'Ability: Sleep',
+    12002: 'Ability: Roll',
+    12003: 'Ability: Progressive Roll',
+    12005: 'Ability: Self Infusion',
+    12006: 'Ability: Frame Locking',
+    12007: 'Ability: Extended Bounds'
+}
 
 item_name_to_id: Dict[str, int] = {
     FILLER_NAME: 1
@@ -14,6 +23,9 @@ for row in pickups_csv:
     if name not in item_name_to_id:
         # we consider orbs as 1 item, same for moon fragment, so we keep the first id in the list
         item_name_to_id[name] = id
+for id in ABILITIES:
+    item_name_to_id[ABILITIES[id]] = id
+
 
 class MonomoonItem(Item):
     game = GAME_NAME
@@ -27,6 +39,8 @@ def classification(name: str, goal_value:int) -> ItemClassification:
                 'Dragon Egg Crack', 'Braziers', 'Castle Power']:
         return ItemClassification.progression
     if 'Page: Chest' in name:
+        return ItemClassification.progression
+    if name in ABILITIES.keys():
         return ItemClassification.progression
     if name.endswith('Relic'):
         return for_full_moon

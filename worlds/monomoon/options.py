@@ -25,16 +25,16 @@ class RandomStartLocation(DefaultOnToggle):
     display_name = "Random Start Location"
     visibility = Visibility.none
 
-class GateMovementMechanics(DefaultOnToggle):
-    """TODO: Adds knowledge-gated movement mechanics into the pool. These include:
-        - Sliding (and therefore Rolling/Diving)
-        - Floating
+class ShuffleAbilities(DefaultOnToggle):
+    """Adds knowledge-gated movement mechanics into the pool. These include:
+        - Rolling (can be progressive to unlock bonking off walls and smashing cracks)
         - Dizzy
         - Sleep
+        - Floating
         - Frame lock
+        - Extended bounds
     """
-    display_name = "Gate movement mechanics"
-    visibility = Visibility.none
+    display_name = "Shuffle movement abilities"
 
 class CheckpointSanity(DefaultOnToggle):
     """Each checkpoint is a location.
@@ -57,5 +57,5 @@ class MonomoonOptions(PerGameCommonOptions):
     moon_script_only: MoonScriptOnly
     start_with_map: StartWithMap
     random_start_location: RandomStartLocation
-    gate_movement_mechanics: GateMovementMechanics
+    shuffle_abilities: ShuffleAbilities
     checkpoint_sanity: CheckpointSanity

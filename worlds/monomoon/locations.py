@@ -6,13 +6,13 @@ from .constants import GAME_NAME, pickups_csv, checkpoints_csv
 
 location_name_to_id: Dict[str, int] = {}
 checkpoints:  Dict[str, int] = {}
-pickups:  Dict[str, int] = {}
+pickup_locations:  Dict[str, int] = {}
 
 for row in pickups_csv:
     id, _, loc_name = row
     id = int(id)
     location_name_to_id[loc_name] = id
-    pickups[loc_name] = id
+    pickup_locations[loc_name] = id
 
 for row in checkpoints_csv:
     id, _, loc_name = row

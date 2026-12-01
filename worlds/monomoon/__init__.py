@@ -2,9 +2,9 @@ from BaseClasses import Item, ItemClassification, Region, Tutorial
 from worlds.AutoWorld import WebWorld, World
 
 from .constants import GAME_NAME, pickups_csv
-from .items import MonomoonItem, classification, item_name_to_id, item_name_groups, pickups, checkpoints
-from .locations import MonomoonLocation, location_name_to_id
-from .options import MonomoonOptions, GateMovementMechanics
+from .items import MonomoonItem, classification, item_name_to_id, item_name_groups, ABILITIES
+from .locations import MonomoonLocation, location_name_to_id, pickup_locations, checkpoints
+from .options import MonomoonOptions
 from rule_builder.rules import Has, HasAll
 from rule_builder.options import OptionFilter
 
@@ -18,15 +18,6 @@ class MonomoonWeb(WebWorld):
         "setup/en",
         ["chickentuna", "XuaTheGrate"],
     )]
-
-
-def movement(*items: str):
-    return HasAll(
-        *items,
-        options=[OptionFilter(GateMovementMechanics,
-                              GateMovementMechanics.option_true)],
-        filtered_resolution=True,
-    )
 
 
 class MonomoonWorld(World):
@@ -46,7 +37,7 @@ class MonomoonWorld(World):
         return self.options.as_dict(
             "goal",
             # "random_start_location",
-            # "gate_movement_mechanics",
+            "shuffle_abilities",
             "checkpoint_sanity",
             "moon_script_only",
             "start_with_map"
@@ -60,9 +51,9 @@ class MonomoonWorld(World):
     def create_regions(self) -> None:
         entrance = self.create_region("Entrance")
         everything = self.create_region("Everything")
-        for name, loc_id in pickups.items():
+        for name, loc_id in pickup_locations.items():
             everything.locations.append(MonomoonLocation(self.player, name, loc_id, everything))
-        if options.CheckpointSanity.value:
+        if self.options.checkpoint_sanity.value:
             for name, loc_id in checkpoints.items():
                 everything.locations.append(MonomoonLocation(self.player, name, loc_id, everything))
         
@@ -75,7 +66,10 @@ class MonomoonWorld(World):
                 self.multiworld.push_precollected(self.create_item(name))
             else:
                 self.multiworld.itempool.append(self.create_item(name))
-
+        if self.options.shuffle_abilities.value:
+            for id in ABILITIES:
+                name = ABILITIES[id]
+                self.multiworld.itempool.append(self.create_item(name))
         my_item_count = len([_ for item in self.multiworld.itempool if item.player == self.player])
         my_location_count = len(self.multiworld.get_unfilled_locations(self.player))
         self.multiworld.itempool += [self.create_filler() for _ in range(my_location_count - my_item_count)]
