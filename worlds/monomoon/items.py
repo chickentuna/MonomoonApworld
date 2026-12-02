@@ -3,7 +3,7 @@ from typing import Dict
 from BaseClasses import Item, ItemClassification
 from .constants import GAME_NAME, ORB_COLOURS, pickups_csv
 
-FILLER_NAME = "Nothing"
+FILLER_NAME = "Moon Dust"
 ABILITIES = {
     12000: 'Ability: Dizzy',
     12001: 'Ability: Sleep',
@@ -13,6 +13,10 @@ ABILITIES = {
     12006: 'Ability: Frame Locking',
     12007: 'Ability: Extended Bounds'
 }
+TRAPS = {
+    13000: 'Trap: Drunk Moon'
+}
+TRAP_NAMES = [name[len('Trap: '):] for name in TRAPS.values()]
 
 item_name_to_id: Dict[str, int] = {
     FILLER_NAME: 1
@@ -25,6 +29,8 @@ for row in pickups_csv:
         item_name_to_id[name] = id
 for id in ABILITIES:
     item_name_to_id[ABILITIES[id]] = id
+for id in TRAPS:
+    item_name_to_id[TRAPS[id]] = id
 
 
 class MonomoonItem(Item):
@@ -40,7 +46,7 @@ def classification(name: str, goal_value:int) -> ItemClassification:
         return ItemClassification.progression
     if 'Page: Chest' in name:
         return ItemClassification.progression
-    if name in ABILITIES.keys():
+    if name in ABILITIES.values():
         return ItemClassification.progression
     if name.endswith('Relic'):
         return for_full_moon
@@ -51,6 +57,8 @@ def classification(name: str, goal_value:int) -> ItemClassification:
         return ItemClassification.progression | ItemClassification.useful
     if name in ['Conch']:
         return ItemClassification.useful
+    if name in TRAPS.values():
+        return ItemClassification.trap
 
     return ItemClassification.filler
 
@@ -60,4 +68,5 @@ item_name_groups = {
     "Relics": [name for name in item_name_to_id if not name.startswith('Page: ') and name.endswith('Relic')],
     "Emblems": [name for name in item_name_to_id if not name.startswith('Page: ') and name.endswith('Emblem')],
     "Abilities": [name for name in item_name_to_id if name.startswith('Ability:')],
+    "Traps": [name for name in item_name_to_id if name.startswith('Trap:')]
 }

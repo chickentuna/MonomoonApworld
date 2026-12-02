@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
-from Options import PerGameCommonOptions, DefaultOnToggle, Choice, Toggle, Visibility
+from Options import OptionCounter, PerGameCommonOptions, DefaultOnToggle, Choice, Range, Toggle, Visibility
+from .items import TRAP_NAMES
 
 class Goal(Choice):
     """
@@ -52,6 +53,25 @@ class ProgressiveRoll(DefaultOnToggle):
     """
     display_name = "Progressive roll"
 
+
+class TrapPercentage(Range):
+    """Replaces junk items with traps, at the specified rate."""
+    display_name = "Trap Percentage"
+    range_start = 0
+    range_end = 100
+    default = 20
+
+
+class TrapWeights(OptionCounter):
+    """Specify the distribution of traps that should be placed into the pool.
+
+    If you don't want a specific type of trap, set the weight to zero.
+    """
+    display_name = "Trap Weights"
+    valid_keys = TRAP_NAMES
+    min = 0
+    default = {trap_name: 1 for trap_name in TRAP_NAMES}
+
 @dataclass
 class MonomoonOptions(PerGameCommonOptions):
     goal: Goal
@@ -61,3 +81,5 @@ class MonomoonOptions(PerGameCommonOptions):
     shuffle_abilities: ShuffleAbilities
     checkpoint_sanity: CheckpointSanity
     progressive_roll: ProgressiveRoll
+    trap_percentage: TrapPercentage
+    trap_weights: TrapWeights

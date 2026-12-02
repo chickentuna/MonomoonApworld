@@ -1,8 +1,9 @@
 from BaseClasses import Item, ItemClassification, Region, Tutorial
+from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
 
 from .constants import GAME_NAME, pickups_csv
-from .items import MonomoonItem, classification, item_name_to_id, item_name_groups, ABILITIES
+from .items import FILLER_NAME, TRAP_NAMES, MonomoonItem, classification, item_name_to_id, item_name_groups, ABILITIES
 from .locations import MonomoonLocation, location_name_to_id, pickup_locations, checkpoints
 from .options import MonomoonOptions, Goal
 from rule_builder.rules import Has, HasAll
@@ -73,7 +74,7 @@ class MonomoonWorld(World):
                 self.multiworld.itempool.append(self.create_item(name))
         my_item_count = len([_ for item in self.multiworld.itempool if item.player == self.player])
         my_location_count = len(self.multiworld.get_unfilled_locations(self.player))
-        self.multiworld.itempool += [self.create_filler() for _ in range(my_location_count - my_item_count)]
+        self.create_filler_items(my_location_count - my_item_count)
 
         # Events
         moon_region = self.get_region("Everything")  # TODO: region based logic
@@ -84,8 +85,38 @@ class MonomoonWorld(World):
         self.add_event(shrine_region, "The End")
         self.add_event(statue_region, "Full Moon")
 
+    def create_filler_items(self, item_difference):
+        pool = self.multiworld.itempool
+        if item_difference:
+            trap_percentage = self.options.trap_percentage
+            traps = int(item_difference * trap_percentage / 100.0)
+            non_traps = item_difference - traps
+
+            if non_traps:
+                for i in range(0, non_traps):
+                    pool.append(self.create_filler())
+
+            if traps:
+                total_weight = sum(self.options.trap_weights.values())
+
+                if total_weight == 0:
+                    raise OptionError("Sum of trap weights must be at least one.")
+
+                trap_counts = {name: int(weight * traps / total_weight)
+                               for name, weight in self.options.trap_weights.items()}
+
+                trap_difference = traps - sum(trap_counts.values())
+                if trap_difference > 0:
+                    allowed_traps = [name for name in TRAP_NAMES if self.options.trap_weights[name] > 0]
+                    for i in range(0, trap_difference):
+                        trap_counts[allowed_traps[i % len(allowed_traps)]] += 1
+
+                for name, count in trap_counts.items():
+                    for i in range(0, count):
+                        pool.append(self.create_item('Trap: ' + name))
+
     def get_filler_item_name(self) -> str:
-        return "Nothing"
+        return FILLER_NAME
 
     def create_item(self, name: str) -> Item:
         return MonomoonItem(name, classification(name, self.options.goal.value), item_name_to_id[name], self.player)
