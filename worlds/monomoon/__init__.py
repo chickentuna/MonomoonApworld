@@ -102,12 +102,12 @@ class MonomoonWorld(World):
             for loc in data.get("locations", []):
 
                 if loc["name"] not in self.location_name_to_id:
-                    logger.warning("Location name unknown: " + loc["name"])
                     probable_cp = next((x for x in checkpoints.keys() if x.endswith(loc["name"])), None)
                     if probable_cp:
-                        logger.warning("Replacing with: " + probable_cp)
+                        logger.debug(f"Replacing {loc["name"]} with: {probable_cp}")
                         loc["name"] = probable_cp
                     else:
+                        logger.warning("Location name unknown: " + loc["name"])
                         continue
                 
                 if loc["name"] in checkpoints and not self.options.checkpoint_sanity:
