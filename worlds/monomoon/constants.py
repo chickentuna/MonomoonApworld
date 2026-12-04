@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+import json
 from typing import List
 import csv
 import pkgutil
@@ -9,6 +10,22 @@ stream = pkgutil.get_data(__name__, "data/pickups.csv").decode("utf-8-sig")
 pickups_csv: List[List[str]] = list(csv.reader(stream.splitlines(), delimiter='\t'))
 stream = pkgutil.get_data(__name__, "data/checkpoints.csv").decode("utf-8-sig")
 checkpoints_csv: List[List[str]] = list(csv.reader(stream.splitlines(), delimiter='\t'))
+stream = pkgutil.get_data(__name__, "data/output.json").decode("utf-8-sig")
+logic_json = json.loads(stream)
+
+# cleanup json
+for region_name, data in logic_json.items():    
+    for loc in data.get("locations", []):
+        loc["name"] = loc["name"].strip()
+    for event in data.get("events", []):
+        event["name"] = event["name"].strip()
+    for conn in data.get("connections", []):
+        conn["connects"] = conn["connects"].strip()
+
+
+
+
+
 
 @dataclass
 class RawCollectible:

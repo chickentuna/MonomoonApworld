@@ -1,14 +1,21 @@
+from typing import Set
+
 from BaseClasses import Item, ItemClassification, Region, Tutorial
 from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
 
-from .constants import GAME_NAME, pickups_csv
+from .constants import GAME_NAME, pickups_csv, logic_json
 from .items import FILLER_NAME, TRAP_NAMES, MonomoonItem, classification, item_name_to_id, item_name_groups, ABILITIES
 from .locations import MonomoonLocation, location_name_to_id, pickup_locations, checkpoints
 from .options import MonomoonOptions, Goal
 from rule_builder.rules import Has, HasAll
 from rule_builder.options import OptionFilter
+import logging
 
+logger = logging.getLogger("Monomoon")
+handler = logging.FileHandler("monomoon_logic.log", mode="w", encoding="utf-8")
+logger.addHandler(handler)
+logger.setLevel(logging.DEBUG)
 
 class MonomoonWeb(WebWorld):
     tutorials = [Tutorial(
@@ -31,7 +38,7 @@ class MonomoonWorld(World):
     options: MonomoonOptions
     item_name_to_id = item_name_to_id
     location_name_to_id = location_name_to_id
-    origin_region_name = 'Entrance'
+    origin_region_name = 'START'
     item_name_groups = item_name_groups
 
     def fill_slot_data(self):
@@ -50,16 +57,110 @@ class MonomoonWorld(World):
         self.multiworld.regions.append(region)
         return region
 
+    def rule_from_dict_with_unknown_item_filter(self, rule: dict):
+        return self.rule_from_dict(self.filter_out_unknown_items(rule))
+
+    def filter_out_unknown_items(self, rule:dict):
+        # recursively return rules with rewritten item_names/item_name args
+        if "children" in rule:
+            return {
+                **rule,
+                "children": [
+                    self.filter_out_unknown_items(c) for c in rule["children"]
+                ]
+            }
+        args = rule.get("args", {})
+        true_rule:dict = {
+            "rule": "True_",
+            "options": rule["options"],
+            "args": {}
+        }
+
+        if "item_name" in args:
+            if args["item_name"] and args["item_name"] not in self.known_items_and_events:
+                return true_rule
+        return rule
+
+
     def create_regions(self) -> None:
-        entrance = self.create_region("Entrance")
-        everything = self.create_region("Everything")
+        logic = logic_json
+
+        regions = {name: self.create_region(name) for name in logic}
+
+        connection_names:Set[str] = set()
+
+        locations_in_json:Set[str] = set()
+        events_in_json:Set[str] = set()
+        self.known_items_and_events = list(item_name_to_id.keys())
+        for region_name, data in logic.items():
+            region = regions[region_name]
+            for event in data.get("events", []):
+                self.known_items_and_events.append(event["name"])
+
+        for region_name, data in logic.items():
+            region = regions[region_name]
+            for loc in data.get("locations", []):
+
+                if loc["name"] not in self.location_name_to_id:
+                    logger.warning("Location name unknown: " + loc["name"])
+                    probable_cp = next((x for x in checkpoints.keys() if x.endswith(loc["name"])), None)
+                    if probable_cp:
+                        logger.warning("Replacing with: " + probable_cp)
+                        loc["name"] = probable_cp
+                    else:
+                        continue
+                
+                if loc["name"] in checkpoints and not self.options.checkpoint_sanity:
+                    logger.debug("Ignoring checkpoint: " + loc["name"])
+                    continue
+
+                location_id_from_json = loc["id"]
+                location_id_from_csv = location_name_to_id.get(loc["name"])
+                if location_id_from_json != location_id_from_csv:
+                    logger.warning(f"id mismatch on location id: {location_id_from_json} vs {location_id_from_csv}")
+                location = MonomoonLocation(self.player, loc["name"], loc["id"], region)
+                region.locations.append(location)
+                self.set_rule(location, self.rule_from_dict_with_unknown_item_filter(loc["access_rule"]))
+                locations_in_json.add(loc["name"])
+
+            for event in data.get("events", []):
+                loc = self.add_event(region, event["name"])
+                self.set_rule(loc, self.rule_from_dict_with_unknown_item_filter(event["access_rule"]))
+                events_in_json.add(event["name"])
+
+            for conn in data.get("connections", []):
+                if conn["name"] in connection_names:
+                    logger.warning("Duplicate connection detected: " + conn["name"])
+                    continue
+                connection_names.add(conn["name"])
+                
+                connects_to = conn["connects"]
+                if connects_to not in regions:
+                    logger.debug("Cannot make connection to: " + connects_to)
+                    continue
+
+                self.create_entrance(
+                    region,
+                    regions[connects_to],
+                    self.rule_from_dict_with_unknown_item_filter(conn["access_rule"]),
+                    name=conn["name"],
+                )
+        unspecified = self.create_region("unspecified")
+        regions["START"].connect(unspecified)
+
         for name, loc_id in pickup_locations.items():
-            everything.locations.append(MonomoonLocation(self.player, name, loc_id, everything))
+            if name not in locations_in_json:
+                unspecified.locations.append(MonomoonLocation(self.player, name, loc_id, unspecified))
         if self.options.checkpoint_sanity.value:
             for name, loc_id in checkpoints.items():
-                everything.locations.append(MonomoonLocation(self.player, name, loc_id, everything))
+                if name not in locations_in_json and self.options.checkpoint_sanity:
+                    unspecified.locations.append(MonomoonLocation(self.player, name, loc_id, unspecified))
         
-        entrance.connect(everything)
+        # Ending events
+        for name in ["Fix Moon", "The End", "Full Moon"]:
+            if name not in events_in_json:
+                self.add_event(unspecified, name)
+
 
     def create_items(self) -> None:
         for row in pickups_csv:
@@ -76,14 +177,7 @@ class MonomoonWorld(World):
         my_location_count = len(self.multiworld.get_unfilled_locations(self.player))
         self.create_filler_items(my_location_count - my_item_count)
 
-        # Events
-        moon_region = self.get_region("Everything")  # TODO: region based logic
-        shrine_region = self.get_region("Everything")
-        statue_region = self.get_region("Everything")
-
-        self.add_event(moon_region, "Fix Moon")
-        self.add_event(shrine_region, "The End")
-        self.add_event(statue_region, "Full Moon")
+        
 
     def create_filler_items(self, item_difference):
         pool = self.multiworld.itempool
@@ -126,6 +220,7 @@ class MonomoonWorld(World):
         loc.place_locked_item(MonomoonItem(
             name, ItemClassification.progression, None, self.player))
         region.locations.append(loc)
+        return loc
 
     def set_rules(self) -> None:
 
