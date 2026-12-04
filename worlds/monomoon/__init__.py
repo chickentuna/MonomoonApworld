@@ -137,7 +137,10 @@ class MonomoonWorld(World):
 
         # Sky Ruins
         self.set_rule(self.get_location('Sky Ruins Quill (19,16)'), HasAll(
-                "Crown Emblem"
+                "Sky Emblem",
+                "Sea Emblem",
+                "Earth Emblem",
+                "Crown Emblem",
             )
         )
 
