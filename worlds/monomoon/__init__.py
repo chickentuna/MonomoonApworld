@@ -50,7 +50,8 @@ class MonomoonWorld(World):
             "checkpoint_sanity",
             "moon_script_only",
             "start_with_map",
-            "progressive_roll"
+            "progressive_roll",
+            "randomize_puzzles"
         )
 
     def create_region(self, name) -> Region:

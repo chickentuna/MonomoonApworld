@@ -61,6 +61,10 @@ class TrapPercentage(Range):
     range_end = 100
     default = 20
 
+class RandomizePuzzles(DefaultOnToggle):
+    """ Randomize the solution for the Castle Power Switch.
+    TODO: Engineer's tower, wand trial, melodies"""
+    display_name = "Randomize puzzle solutions"
 
 class TrapWeights(OptionCounter):
     """Specify the distribution of traps that should be placed into the pool.
@@ -83,3 +87,4 @@ class MonomoonOptions(PerGameCommonOptions):
     progressive_roll: ProgressiveRoll
     trap_percentage: TrapPercentage
     trap_weights: TrapWeights
+    randomize_puzzles: RandomizePuzzles
