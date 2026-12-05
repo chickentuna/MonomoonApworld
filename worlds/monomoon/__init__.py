@@ -1,5 +1,3 @@
-from typing import Set
-
 from BaseClasses import Item, ItemClassification, Region, Tutorial
 from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
@@ -8,12 +6,15 @@ from .constants import GAME_NAME, pickups_csv, logic_json
 from .items import FILLER_NAME, TRAP_NAMES, MonomoonItem, classification, item_name_to_id, item_name_groups, ABILITIES
 from .locations import MonomoonLocation, location_name_to_id, pickup_locations, checkpoints
 from .options import MonomoonOptions, Goal
-from rule_builder.rules import Has, HasAll
+from rule_builder.rules import Has, HasAll, True_
 from rule_builder.options import OptionFilter
 import logging
 
+USE_JSON_LOGIC = False
+
 logger = logging.getLogger("Monomoon")
 handler = logging.FileHandler("monomoon_logic.log", mode="w", encoding="utf-8")
+handler.setFormatter(logging.Formatter("[%(name)s at %(asctime)s]: %(message)s"))
 logger.addHandler(handler)
 logger.setLevel(logging.DEBUG)
 
@@ -70,27 +71,25 @@ class MonomoonWorld(World):
                 ]
             }
         args = rule.get("args", {})
-        true_rule:dict = {
-            "rule": "True_",
-            "options": rule["options"],
-            "args": {}
-        }
+
+        # Replace False rules
+        if rule["rule"] == "False_":
+            return True_()
 
         if "item_name" in args:
             if args["item_name"] and args["item_name"] not in self.known_items_and_events:
-                return true_rule
+                return True_()
         return rule
 
-
-    def create_regions(self) -> None:
+    def create_regions_from(self, json: dict) -> None:
         logic = logic_json
-
+        
         regions = {name: self.create_region(name) for name in logic}
 
-        connection_names:Set[str] = set()
+        connection_names:set[str] = set()
 
-        locations_in_json:Set[str] = set()
-        events_in_json:Set[str] = set()
+        locations_in_json:set[str] = set()
+        events_in_json:set[str] = set()
         self.known_items_and_events = list(item_name_to_id.keys())
         for region_name, data in logic.items():
             region = regions[region_name]
@@ -160,6 +159,32 @@ class MonomoonWorld(World):
         for name in ["Fix Moon", "The End", "Full Moon"]:
             if name not in events_in_json:
                 self.add_event(unspecified, name)
+
+    def create_regions(self) -> None:
+        if USE_JSON_LOGIC:
+            self.create_regions_from(logic_json)
+        else:
+            self.create_debug_regions()
+
+    def create_debug_regions(self) -> None:
+        entrance = self.create_region("START")
+        everything = self.create_region("Everything")
+        for name, loc_id in pickup_locations.items():
+            everything.locations.append(MonomoonLocation(self.player, name, loc_id, everything))
+        if self.options.checkpoint_sanity.value:
+            for name, loc_id in checkpoints.items():
+                everything.locations.append(MonomoonLocation(self.player, name, loc_id, everything))
+        
+        entrance.connect(everything)
+
+        # Events
+        moon_region = self.get_region("Everything")
+        shrine_region = self.get_region("Everything")
+        statue_region = self.get_region("Everything")
+
+        self.add_event(moon_region, "Fix Moon")
+        self.add_event(shrine_region, "The End")
+        self.add_event(statue_region, "Full Moon")
 
 
     def create_items(self) -> None:
