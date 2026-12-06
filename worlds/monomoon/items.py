@@ -14,7 +14,8 @@ ABILITIES = {
     12007: 'Ability: Extended Bounds'
 }
 TRAPS = {
-    13000: 'Trap: Drunk Moon'
+    13000: 'Trap: Drunk Moon',
+    13001: 'Trap: Polymoon'
 }
 TRAP_NAMES = [name[len('Trap: '):] for name in TRAPS.values()]
 
