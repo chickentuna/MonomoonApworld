@@ -16,11 +16,6 @@ class Goal(Choice):
     
     default = 0
 
-class RandomStartLocation(DefaultOnToggle):
-    """TODO: Pick a random checkpoint as your start location if it can garantee world completion."""
-    display_name = "Random Start Location"
-    visibility = Visibility.none
-
 class ShuffleAbilities(DefaultOnToggle):
     """Adds knowledge-gated movement mechanics into the pool. These include:
         - Rolling (can be progressive to unlock bonking off walls and smashing cracks)
@@ -75,6 +70,12 @@ class TrapWeights(OptionCounter):
     valid_keys = TRAP_NAMES
     min = 0
     default = {trap_name: 1 for trap_name in TRAP_NAMES}
+
+class RandomStartLocation(Toggle):
+    """ Spawn somewhere random with the Book already in inventory.
+    Use "Warp to Start" menu item if you get stuck somewhere.
+    """
+    display_name = "Random Start Location"
 
 @dataclass
 class MonomoonOptions(PerGameCommonOptions):

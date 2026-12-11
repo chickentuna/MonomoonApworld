@@ -1,12 +1,14 @@
+import typing
+
 from BaseClasses import Item, ItemClassification, Region, Tutorial
 from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
 
 from .constants import GAME_NAME, pickups_csv, logic_json
-from .items import FILLER_NAME, TRAP_NAMES, MonomoonItem, classification, item_name_to_id, item_name_groups, ABILITIES
+from .items import FILLER_NAME, PROGRESSIVE_COUNT, TRAP_NAMES, MonomoonItem, classification, item_name_to_id, item_name_groups, ABILITIES
 from .locations import MonomoonLocation, location_name_to_id, pickup_locations, checkpoints
 from .options import MonomoonOptions, Goal
-from rule_builder.rules import Has, HasAll, True_
+from rule_builder.rules import Has, HasAll
 from rule_builder.options import OptionFilter
 import logging
 
@@ -29,6 +31,7 @@ class MonomoonWeb(WebWorld):
     )]
 
 
+
 class MonomoonWorld(World):
     """In MONOMOON, the way forward is reserved for the knowing and the daring.
     Guided by moonlight, you’ll uncover hidden truths and wander through a tiny and mysterious open world."""
@@ -42,10 +45,27 @@ class MonomoonWorld(World):
     origin_region_name = 'START'
     item_name_groups = item_name_groups
 
+    def generate_early(self):
+        if not self.options.random_start_location:
+            return
+        # Rando start
+        logic = logic_json
+        regions_with_spawnpoint = []
+        for region_name in logic:
+            spawnpoint = logic[region_name].get('Spawnpoint')
+            if not spawnpoint:
+                continue
+            spawnpoint: list[int] = spawnpoint.get('pos')
+            if spawnpoint and len(spawnpoint) >= 2:
+                regions_with_spawnpoint.append(region_name)
+        start_region = self.random.choice(regions_with_spawnpoint)
+        self.origin_region_name = start_region
+
+
     def fill_slot_data(self):
-        return self.options.as_dict(
+        opts: dict[str, typing.Any] = self.options.as_dict(
             "goal",
-            # "random_start_location",
+            "random_start_location",
             "shuffle_abilities",
             "checkpoint_sanity",
             "moon_script_only",
@@ -53,6 +73,18 @@ class MonomoonWorld(World):
             "progressive_roll",
             "randomize_puzzles"
         )
+
+        extra: dict[str,int] = {}
+        if self.options.random_start_location:
+            spawn = logic_json[self.origin_region_name]["Spawnpoint"]["pos"]
+            extra["spawn_x"] = int(spawn[0])
+            extra["spawn_y"] = int(spawn[1])
+        
+
+        return {
+            **opts,
+            **extra
+        }
 
     def create_region(self, name) -> Region:
         region = Region(name, self.player, self.multiworld)
@@ -63,6 +95,12 @@ class MonomoonWorld(World):
         return self.rule_from_dict(self.filter_out_unknown_items(rule))
 
     def filter_out_unknown_items(self, rule:dict):
+        true_rule:dict = {
+            "rule": "True_",
+            "options": rule["options"],
+            "args": {}
+        }
+
         # recursively return rules with rewritten item_names/item_name args
         if "children" in rule:
             return {
@@ -75,11 +113,11 @@ class MonomoonWorld(World):
 
         # Replace False rules
         if rule["rule"] == "False_":
-            return True_()
+            return true_rule
 
         if "item_name" in args:
             if args["item_name"] and args["item_name"] not in self.known_items_and_events:
-                return True_()
+                return true_rule
         return rule
 
     def create_regions_from(self, json: dict) -> None:
@@ -103,6 +141,9 @@ class MonomoonWorld(World):
 
                 if loc["name"] not in self.location_name_to_id:
                     probable_cp = next((x for x in checkpoints.keys() if x.endswith(loc["name"])), None)
+                    if not probable_cp:
+                        probable_cp = next((x for x in self.location_name_to_id.keys() if x.replace(' ', '') == loc["name"].replace(' ', '')), None)
+
                     if probable_cp:
                         logger.debug(f"Replacing {loc["name"]} with: {probable_cp}")
                         loc["name"] = probable_cp
@@ -146,7 +187,7 @@ class MonomoonWorld(World):
                     name=conn["name"],
                 )
         unspecified = self.create_region("unspecified")
-        regions["START"].connect(unspecified)
+        regions[self.origin_region_name].connect(unspecified)
 
         for name, loc_id in pickup_locations.items():
             if name not in locations_in_json:
@@ -198,12 +239,16 @@ class MonomoonWorld(World):
         if self.options.shuffle_abilities.value:
             for id in ABILITIES:
                 name = ABILITIES[id]
-                self.multiworld.itempool.append(self.create_item(name))
+                amount = PROGRESSIVE_COUNT.get(name, 1)
+                for _ in range(amount):
+                    self.multiworld.itempool.append(self.create_item(name))
+
+                
         my_item_count = len([_ for item in self.multiworld.itempool if item.player == self.player])
         my_location_count = len(self.multiworld.get_unfilled_locations(self.player))
         self.create_filler_items(my_location_count - my_item_count)
 
-        
+
 
     def create_filler_items(self, item_difference):
         pool = self.multiworld.itempool
@@ -263,7 +308,7 @@ class MonomoonWorld(World):
 
         # Beyond City Entrance
         self.set_rule(self.get_location('City Quill (27,9)'), HasAll('Map Markers', 'Map'))
-        self.set_rule(self.get_location('Cavern Green Orb (28,12)'), HasAll('Map Markers', 'Map'))
+        self.set_rule(self.get_location('Caverns Green Orb (28,12)'), HasAll('Map Markers', 'Map'))
         self.set_rule(self.get_location('City Telescope'), HasAll('Map Markers', 'Map'))
         self.set_rule(self.get_location('Hourglass Relic'), HasAll('Map Markers', 'Map'))
         self.set_rule(self.get_location('City Red Orb (28,5)'), HasAll('Map Markers', 'Map'))

@@ -13,6 +13,11 @@ ABILITIES = {
     12006: 'Ability: Frame Locking',
     12007: 'Ability: Extended Bounds'
 }
+
+PROGRESSIVE_COUNT = {
+    'Ability: Progressive Roll': 3
+}
+
 TRAPS = {
     13000: 'Trap: Drunk Moon',
     13001: 'Trap: Polymoon'
