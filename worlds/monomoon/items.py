@@ -1,7 +1,7 @@
 from typing import Dict
 
 from BaseClasses import Item, ItemClassification
-from .constants import GAME_NAME, ORB_COLOURS, pickups_csv
+from .constants import GAME_NAME, ORB_COLOURS, Goal, pickups_csv
 
 FILLER_NAME = "Moon Dust"
 ABILITIES = {
@@ -42,9 +42,8 @@ for id in TRAPS:
 class MonomoonItem(Item):
     game = GAME_NAME
 
-def classification(name: str, goal_value:int) -> ItemClassification:
-    for_the_end = ItemClassification.progression if goal_value > 0 else ItemClassification.filler
-    for_full_moon = ItemClassification.progression if goal_value > 1 else ItemClassification.filler
+def classification(name: str, goals:set[str]) -> ItemClassification:
+    for_full_moon = ItemClassification.progression if Goal.FULL_MOON in goals else ItemClassification.filler
 
     
     if name in ['Page: Castle Power Mechanism', 'Moon Fragment', 'Crown Emblem', 'Sky Emblem', 'Sea Emblem', 'Earth Emblem',
@@ -69,10 +68,10 @@ def classification(name: str, goal_value:int) -> ItemClassification:
     return ItemClassification.filler
 
 item_name_groups = {
-    "Orbs": ["Yellow Orb", "Red Orb", 'Blue Orb', 'Green Orb'],
-    "Pages": [name for name in item_name_to_id if name.startswith('Page: ')],
-    "Relics": [name for name in item_name_to_id if not name.startswith('Page: ') and name.endswith('Relic')],
-    "Emblems": [name for name in item_name_to_id if not name.startswith('Page: ') and name.endswith('Emblem')],
-    "Abilities": [name for name in item_name_to_id if name.startswith('Ability:')],
-    "Traps": [name for name in item_name_to_id if name.startswith('Trap:')]
+    "Orbs": {"Yellow Orb", "Red Orb", 'Blue Orb', 'Green Orb'},
+    "Pages": {name for name in item_name_to_id if name.startswith('Page: ')},
+    "Relics": {name for name in item_name_to_id if not name.startswith('Page: ') and name.endswith('Relic')},
+    "Emblems": {name for name in item_name_to_id if not name.startswith('Page: ') and name.endswith('Emblem')},
+    "Abilities": {name for name in item_name_to_id if name.startswith('Ability:')},
+    "Traps": {name for name in item_name_to_id if name.startswith('Trap:')},
 }

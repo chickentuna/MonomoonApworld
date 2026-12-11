@@ -4,12 +4,11 @@ from BaseClasses import Item, ItemClassification, Region, Tutorial
 from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
 
-from .constants import GAME_NAME, pickups_csv, logic_json
+from .constants import GAME_NAME, pickups_csv, logic_json, Goal
 from .items import FILLER_NAME, PROGRESSIVE_COUNT, TRAP_NAMES, MonomoonItem, classification, item_name_to_id, item_name_groups, ABILITIES
 from .locations import MonomoonLocation, location_name_to_id, pickup_locations, checkpoints
-from .options import MonomoonOptions, Goal
+from .options import MonomoonOptions
 from rule_builder.rules import Has, HasAll
-from rule_builder.options import OptionFilter
 import logging
 
 USE_JSON_LOGIC = False
@@ -46,16 +45,19 @@ class MonomoonWorld(World):
     item_name_groups = item_name_groups
 
     def generate_early(self):
+        if not self.options.goals:
+            raise OptionError('You must pick at least one goal')
+
         if not self.options.random_start_location:
             return
         # Rando start
         logic = logic_json
         regions_with_spawnpoint = []
         for region_name in logic:
-            spawnpoint = logic[region_name].get('Spawnpoint')
-            if not spawnpoint:
+            spawnpoint_obj = logic[region_name].get('Spawnpoint')
+            if not spawnpoint_obj:
                 continue
-            spawnpoint: list[int] = spawnpoint.get('pos')
+            spawnpoint: list[int] = spawnpoint_obj.get('pos')
             if spawnpoint and len(spawnpoint) >= 2:
                 regions_with_spawnpoint.append(region_name)
         start_region = self.random.choice(regions_with_spawnpoint)
@@ -63,8 +65,9 @@ class MonomoonWorld(World):
 
 
     def fill_slot_data(self):
+        
         opts: dict[str, typing.Any] = self.options.as_dict(
-            "goal",
+            "goals",
             "random_start_location",
             "shuffle_abilities",
             "checkpoint_sanity",
@@ -284,7 +287,7 @@ class MonomoonWorld(World):
         return FILLER_NAME
 
     def create_item(self, name: str) -> Item:
-        return MonomoonItem(name, classification(name, self.options.goal.value), item_name_to_id[name], self.player)
+        return MonomoonItem(name, classification(name, self.options.goals.value), item_name_to_id[name], self.player)
 
     def add_event(self, region, name):
         loc = MonomoonLocation(self.player, name, None, region)
@@ -364,7 +367,7 @@ class MonomoonWorld(World):
         # Crown Relic
         self.set_rule(self.get_location('Complete Crown Constellation'), Has('The End'))
        
-        if self.options.goal.value == Goal.option_full_moon:
+        if Goal.FULL_MOON in self.options.goals.value:
             self.set_rule(self.get_location("Full Moon"), Has('Skull Relic')
                 & Has('Amulet Relic')
                 & Has('Fruit Relic')
@@ -381,5 +384,4 @@ class MonomoonWorld(World):
                 & Has("Map Markers")
             )
 
-        goal_event = ["Fix Moon", "The End", "Full Moon"][self.options.goal.value]
-        self.set_completion_rule(Has(goal_event))
+        self.set_completion_rule(HasAll(*self.options.goals.value))

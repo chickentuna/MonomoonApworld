@@ -1,20 +1,21 @@
 from dataclasses import dataclass
 
-from Options import OptionCounter, PerGameCommonOptions, DefaultOnToggle, Choice, Range, Toggle, Visibility
+from Options import OptionCounter, OptionSet, PerGameCommonOptions, DefaultOnToggle, Choice, Range, Toggle, Visibility
 from .items import TRAP_NAMES
+from .constants import Goal
 
-class Goal(Choice):
+
+class Goals(OptionSet):
     """
+    Pick any combination of goals, they can all be performed independantly.
     - **Fix Moon:** Collect the four moon fragment items and fix the moon.
-    - **The End**: Collect all emblems and complete the crown constellation.
-    - **Full Moon:** Collect all relics and dragon egg orbs and birth the dragon.
+    - **The End**: Collect all emblems, pots, chests, and fountains, then complete the crown constellation.
+    - **Full Moon:** Collect all relics and 28 orbs and hatch the dragon.
     """
-    display_name = "Goal"
-    option_fix_moon = 0
-    option_the_end = 1
-    option_full_moon = 2
-    
-    default = 0
+    valid_keys=[Goal.FIX_MOON, Goal.THE_END, Goal.FULL_MOON]
+    display_name = 'Goal'
+    default = { Goal.FIX_MOON }
+
 
 class ShuffleAbilities(DefaultOnToggle):
     """Adds knowledge-gated movement mechanics into the pool. These include:
@@ -79,7 +80,7 @@ class RandomStartLocation(Toggle):
 
 @dataclass
 class MonomoonOptions(PerGameCommonOptions):
-    goal: Goal
+    goals: Goals
     moon_script_only: MoonScriptOnly
     start_with_map: StartWithMap
     random_start_location: RandomStartLocation
