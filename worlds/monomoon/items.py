@@ -38,6 +38,14 @@ for id in ABILITIES:
 for id in TRAPS:
     item_name_to_id[TRAPS[id]] = id
 
+PAGES_WITH_DIAMOND_WALL_CLUE = {
+    'Page: Chest Diamonds Wall',
+    'Page: Telescopes',
+    'Page: Waterworks Water Wheel',
+    'Page: Slide',
+    'Page: Ending'
+}
+
 
 class MonomoonItem(Item):
     game = GAME_NAME
@@ -48,6 +56,8 @@ def classification(name: str, goals:set[str]) -> ItemClassification:
     
     if name in ['Page: Castle Power Mechanism', 'Moon Fragment', 'Crown Emblem', 'Sky Emblem', 'Sea Emblem', 'Earth Emblem',
                 'Dragon Egg Crack', 'Braziers', 'Castle Power']:
+        return ItemClassification.progression
+    if name in PAGES_WITH_DIAMOND_WALL_CLUE:
         return ItemClassification.progression
     if 'Page: Chest' in name:
         return ItemClassification.progression
