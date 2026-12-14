@@ -6,7 +6,7 @@ from worlds.AutoWorld import WebWorld, World
 
 from .constants import GAME_NAME, pickups_csv, logic_json, Goal
 from .items import FILLER_NAME, PROGRESSIVE_COUNT, TRAP_NAMES, MonomoonItem, classification, item_name_to_id, item_name_groups, ABILITIES
-from .locations import MonomoonLocation, location_name_to_id, pickup_locations, checkpoints
+from .locations import MonomoonLocation, location_name_to_id, pickup_locations, checkpoints, custom_locations
 from .options import MonomoonOptions
 from rule_builder.rules import Has, HasAll
 import logging
@@ -219,7 +219,9 @@ class MonomoonWorld(World):
         if self.options.checkpoint_sanity.value:
             for name, loc_id in checkpoints.items():
                 everything.locations.append(MonomoonLocation(self.player, name, loc_id, everything))
-        
+        for name, loc_id in custom_locations.items():
+            everything.locations.append(MonomoonLocation(self.player, name, loc_id, everything))
+
         entrance.connect(everything)
 
         # Events
