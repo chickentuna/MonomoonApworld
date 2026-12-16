@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from Options import OptionCounter, OptionSet, PerGameCommonOptions, DefaultOnToggle, Choice, Range, Toggle, Visibility
+from Options import FreeText, OptionCounter, OptionSet, PerGameCommonOptions, DefaultOnToggle, Choice, Range, Toggle, Visibility
 from .items import TRAP_NAMES
 from .constants import Goal
 
@@ -27,6 +27,14 @@ class ShuffleAbilities(DefaultOnToggle):
         - Extended bounds
     """
     display_name = "Shuffle movement abilities"
+
+class ShuffleMechanisms(Toggle):
+    """TODO"""
+    visibility = Visibility.none
+
+class ShuffleCreatures(Toggle):
+    """TODO"""
+    visibility = Visibility.none
 
 class CheckpointSanity(DefaultOnToggle):
     """Each checkpoint is a location.
@@ -78,6 +86,19 @@ class RandomStartLocation(Toggle):
     """
     display_name = "Random Start Location"
 
+class StartRegion(FreeText):
+    """Force the start location to the given region. FOR TESTING PURPOSES ONLY."""
+    display_name = "Debug Start Region"
+    default = ""
+    visibility = Visibility.none
+
+class SplitCrystalTiles(DefaultOnToggle):
+    """If on, shuffles three seperate items for the blue, green, and yellow crystal tiles.
+    If off, the Crystal Tiles item lets you cycle through all three."""
+    display_name = "Split Crystal Tile Items"
+    visibility = Visibility.none
+
+
 @dataclass
 class MonomoonOptions(PerGameCommonOptions):
     goals: Goals
@@ -90,3 +111,7 @@ class MonomoonOptions(PerGameCommonOptions):
     trap_percentage: TrapPercentage
     trap_weights: TrapWeights
     randomize_puzzles: RandomizePuzzles
+    start_region: StartRegion
+    split_crystal_tiles: SplitCrystalTiles
+    shuffle_mechanisms: ShuffleMechanisms
+    shuffle_creatures: ShuffleCreatures

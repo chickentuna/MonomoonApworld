@@ -22,10 +22,10 @@ for row in checkpoints_csv:
     checkpoints[loc_name] = id
 
 for i in range(9):
-    name = f'Wand Trial Puzzle {i+1}'
+    loc_name = f'Wand Trial Puzzle {i+1}'
     id = 9000 + i
     location_name_to_id[loc_name] = id
-    custom_locations[name] = id
+    custom_locations[loc_name] = id
 
 class MonomoonLocation(Location):
     game = GAME_NAME

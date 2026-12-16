@@ -3,15 +3,22 @@ import typing
 from BaseClasses import Item, ItemClassification, Region, Tutorial
 from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
+from typing import Any
 
 from .constants import GAME_NAME, pickups_csv, logic_json, Goal
-from .items import FILLER_NAME, PROGRESSIVE_COUNT, TRAP_NAMES, MonomoonItem, classification, item_name_to_id, item_name_groups, ABILITIES
-from .locations import MonomoonLocation, location_name_to_id, pickup_locations, checkpoints, custom_locations
+from .items import CREATURES, FILLER_NAME, MECHANISMS, PROGRESSIVE_COUNT, TRAP_NAMES, MonomoonItem, classification, item_name_to_id, item_name_groups, ABILITIES
+from .locations import MonomoonLocation, location_name_to_id, checkpoints
 from .options import MonomoonOptions
 from rule_builder.rules import Has, HasAll
 import logging
 
-USE_JSON_LOGIC = False
+USE_JSON_LOGIC = True
+
+EVENT_NAME_REMAP = {
+    'FixMoon': 'Fix Moon',
+    'TheEnd': 'The End',
+    'FullMoon': 'Full Moon'
+}
 
 logger = logging.getLogger("Monomoon")
 handler = logging.FileHandler("monomoon_logic.log", mode="w", encoding="utf-8")
@@ -45,6 +52,9 @@ class MonomoonWorld(World):
     item_name_groups = item_name_groups
 
     def generate_early(self):
+        if self.options.start_region.value and self.options.start_region.value in logic_json:
+            self.origin_region_name = self.options.start_region.value
+
         if not self.options.goals:
             raise OptionError('You must pick at least one goal')
 
@@ -54,7 +64,7 @@ class MonomoonWorld(World):
         logic = logic_json
         regions_with_spawnpoint = []
         for region_name in logic:
-            spawnpoint_obj = logic[region_name].get('Spawnpoint')
+            spawnpoint_obj = logic[region_name].get('spawnpoint')
             if not spawnpoint_obj:
                 continue
             spawnpoint: list[int] = spawnpoint_obj.get('pos')
@@ -66,7 +76,7 @@ class MonomoonWorld(World):
 
     def fill_slot_data(self):
         
-        opts: dict[str, typing.Any] = self.options.as_dict(
+        opts: dict[str, Any] = self.options.as_dict(
             "goals",
             "random_start_location",
             "shuffle_abilities",
@@ -77,12 +87,13 @@ class MonomoonWorld(World):
             "randomize_puzzles"
         )
 
-        extra: dict[str,int] = {}
+        extra: dict[str, Any] = {}
         if self.options.random_start_location:
-            spawn = logic_json[self.origin_region_name]["Spawnpoint"]["pos"]
+            spawn = logic_json[self.origin_region_name]["spawnpoint"]["pos"]
             extra["spawn_x"] = int(spawn[0])
             extra["spawn_y"] = int(spawn[1])
-        
+
+        extra["apworld_version"] = self.world_version.as_simple_string()
 
         return {
             **opts,
@@ -120,12 +131,12 @@ class MonomoonWorld(World):
 
         if "item_name" in args:
             if args["item_name"] and args["item_name"] not in self.known_items_and_events:
+                self.unknown_items.add(args["item_name"])
                 return true_rule
         return rule
 
-    def create_regions_from(self, json: dict) -> None:
-        logic = logic_json
-        
+    def create_regions_from(self, logic: dict) -> None:
+        self.unknown_items = set()
         regions = {name: self.create_region(name) for name in logic}
 
         connection_names:set[str] = set()
@@ -136,24 +147,19 @@ class MonomoonWorld(World):
         for region_name, data in logic.items():
             region = regions[region_name]
             for event in data.get("events", []):
-                self.known_items_and_events.append(event["name"])
+                event_name: str = event['name']
+                event_name = EVENT_NAME_REMAP.get(event_name, event_name)
+                self.known_items_and_events.append(event_name)
 
         for region_name, data in logic.items():
             region = regions[region_name]
             for loc in data.get("locations", []):
 
                 if loc["name"] not in self.location_name_to_id:
-                    probable_cp = next((x for x in checkpoints.keys() if x.endswith(loc["name"])), None)
-                    if not probable_cp:
-                        probable_cp = next((x for x in self.location_name_to_id.keys() if x.replace(' ', '') == loc["name"].replace(' ', '')), None)
-
-                    if probable_cp:
-                        logger.debug(f"Replacing {loc["name"]} with: {probable_cp}")
-                        loc["name"] = probable_cp
-                    else:
-                        logger.warning("Location name unknown: " + loc["name"])
-                        continue
+                    logger.error("Location name unknown: " + loc["name"])
+                    continue
                 
+                # TODO: don't rely on checkpoints.csv
                 if loc["name"] in checkpoints and not self.options.checkpoint_sanity:
                     logger.debug("Ignoring checkpoint: " + loc["name"])
                     continue
@@ -168,9 +174,13 @@ class MonomoonWorld(World):
                 locations_in_json.add(loc["name"])
 
             for event in data.get("events", []):
-                loc = self.add_event(region, event["name"])
+                event_name: str = event['name']
+                event_name = EVENT_NAME_REMAP.get(event_name, event_name)
+                if event_name == 'Full Moon' and Goal.FULL_MOON not in self.options.goals.value:
+                    continue
+                loc = self.add_event(region, event_name)
                 self.set_rule(loc, self.rule_from_dict_with_unknown_item_filter(event["access_rule"]))
-                events_in_json.add(event["name"])
+                events_in_json.add(event_name)
 
             for conn in data.get("connections", []):
                 if conn["name"] in connection_names:
@@ -189,50 +199,9 @@ class MonomoonWorld(World):
                     self.rule_from_dict_with_unknown_item_filter(conn["access_rule"]),
                     name=conn["name"],
                 )
-        unspecified = self.create_region("unspecified")
-        regions[self.origin_region_name].connect(unspecified)
-
-        for name, loc_id in pickup_locations.items():
-            if name not in locations_in_json:
-                unspecified.locations.append(MonomoonLocation(self.player, name, loc_id, unspecified))
-        if self.options.checkpoint_sanity.value:
-            for name, loc_id in checkpoints.items():
-                if name not in locations_in_json and self.options.checkpoint_sanity:
-                    unspecified.locations.append(MonomoonLocation(self.player, name, loc_id, unspecified))
-        
-        # Ending events
-        for name in ["Fix Moon", "The End", "Full Moon"]:
-            if name not in events_in_json:
-                self.add_event(unspecified, name)
 
     def create_regions(self) -> None:
-        if USE_JSON_LOGIC:
-            self.create_regions_from(logic_json)
-        else:
-            self.create_debug_regions()
-
-    def create_debug_regions(self) -> None:
-        entrance = self.create_region("START")
-        everything = self.create_region("Everything")
-        for name, loc_id in pickup_locations.items():
-            everything.locations.append(MonomoonLocation(self.player, name, loc_id, everything))
-        if self.options.checkpoint_sanity.value:
-            for name, loc_id in checkpoints.items():
-                everything.locations.append(MonomoonLocation(self.player, name, loc_id, everything))
-        for name, loc_id in custom_locations.items():
-            everything.locations.append(MonomoonLocation(self.player, name, loc_id, everything))
-
-        entrance.connect(everything)
-
-        # Events
-        moon_region = self.get_region("Everything")
-        shrine_region = self.get_region("Everything")
-        statue_region = self.get_region("Everything")
-
-        self.add_event(moon_region, "Fix Moon")
-        self.add_event(shrine_region, "The End")
-        self.add_event(statue_region, "Full Moon")
-
+        self.create_regions_from(logic_json)
 
     def create_items(self) -> None:
         for row in pickups_csv:
@@ -241,17 +210,37 @@ class MonomoonWorld(World):
                 self.multiworld.push_precollected(self.create_item(name))
             else:
                 self.multiworld.itempool.append(self.create_item(name))
-        if self.options.shuffle_abilities.value:
-            for id in ABILITIES:
-                name = ABILITIES[id]
-                amount = PROGRESSIVE_COUNT.get(name, 1)
-                for _ in range(amount):
-                    self.multiworld.itempool.append(self.create_item(name))
 
-                
+        custom_items = []
+        if self.options.shuffle_abilities.value:
+            custom_items += ABILITIES.values()
+            if self.options.progressive_roll:
+                custom_items.remove("Ability: Roll")
+            else:
+                custom_items.remove("Ability: Progressive Roll")
+
+        if self.options.shuffle_creatures.value:
+            custom_items += CREATURES.values()
+        if self.options.shuffle_mechanisms.value:
+            custom_items += MECHANISMS.values()
+            if self.options.split_crystal_tiles:
+                custom_items.remove('Crystal Tiles')
+            else:
+                custom_items.remove('Blue Crystal Tiles')
+                custom_items.remove('Green Crystal Tiles')
+                custom_items.remove('Yellow Crystal Tiles')
+        
+
+        for name in custom_items:
+            amount = PROGRESSIVE_COUNT.get(name, 1)
+            for _ in range(amount):
+                self.multiworld.itempool.append(self.create_item(name))
+
         my_item_count = len([_ for item in self.multiworld.itempool if item.player == self.player])
         my_location_count = len(self.multiworld.get_unfilled_locations(self.player))
         self.create_filler_items(my_location_count - my_item_count)
+        if my_location_count < my_item_count:
+            raise OptionError(f"Too many items ({my_item_count}) for not enough locations ({my_location_count}): difference of {my_item_count - my_location_count}")
 
 
 
@@ -299,91 +288,4 @@ class MonomoonWorld(World):
         return loc
 
     def set_rules(self) -> None:
-
-        self.set_rule(self.get_location('Fruit Relic'), Has('Map'))
-        self.set_rule(self.get_location('Mirror Relic'), HasAll('Map', 'Lyre', 'Map Markers', 'Map'))
-        self.set_rule(self.get_location('Sea Dragon'), Has('Lyre'))
-        self.set_rule(self.get_location('Castle Golden Quill'), HasAll('Lyre', 'Map Markers', 'Map'))
-        self.set_rule(self.get_location('Swamp Quill (3,9)'), Has('Lyre'))
-        self.set_rule(self.get_location('Swamp Blue Orb (4,11)'), HasAll('Lyre', 'Map Markers', 'Map'))
-        self.set_rule(self.get_location('Sea Cave Red Orb (7,3)'), Has('Lyre'))
-        
-        # Eye room
-        self.set_rule(self.get_location('Sea Cave Golden Quill (13,2)'), HasAll('Lyre', 'Map', 'Map Markers'))
-
-        # Beyond City Entrance
-        self.set_rule(self.get_location('City Quill (27,9)'), HasAll('Map Markers', 'Map'))
-        self.set_rule(self.get_location('Caverns Green Orb (28,12)'), HasAll('Map Markers', 'Map'))
-        self.set_rule(self.get_location('City Telescope'), HasAll('Map Markers', 'Map'))
-        self.set_rule(self.get_location('Hourglass Relic'), HasAll('Map Markers', 'Map'))
-        self.set_rule(self.get_location('City Red Orb (28,5)'), HasAll('Map Markers', 'Map'))
-        self.set_rule(self.get_location('City Quill (27,3)'), HasAll('Map Markers', 'Map'))
-        self.set_rule(self.get_location('City Red Orb (24,6)'), HasAll('Map Markers', 'Map'))
-        self.set_rule(self.get_location('Catacombs Green Orb (23,7)'), HasAll('Map Markers', 'Map'))
-        self.set_rule(self.get_location('City Quill (23,6)'), HasAll('Map Markers', 'Map'))
-        self.set_rule(self.get_location('Conch'), HasAll('Map Markers', 'Map'))
-        self.set_rule(self.get_location('Abyss Red Orb (17,2)'), HasAll('Map Markers', 'Map'))
-        self.set_rule(self.get_location('Abyss Golden Quill (14,2)'), HasAll('Map Markers', 'Map'))
-        self.set_rule(self.get_location('Catacombs Quill (25,8)'), HasAll('Map Markers', 'Map'))
-        self.set_rule(self.get_location('Den Green Orb (23,13)'), HasAll('Map Markers', 'Map'))
-        self.set_rule(self.get_location('Skull Relic'), HasAll('Map Markers', 'Map')) # needs torch
-
-        # Not really necessary but can help
-        self.set_rule(self.get_location('Castle Quill East'), Has('Page: Castle Power Mechanism'))
-
-        # Beyond roof (need lyre for cube or map markers for torches)
-        self.set_rule(self.get_location('Glade Yellow Orb (16,17)'), HasAll('Map Markers', 'Map') | Has('Lyre'))
-
-        # Sky Ruins
-        self.set_rule(self.get_location('Sky Ruins Quill (19,16)'), HasAll(
-                "Sky Emblem",
-                "Sea Emblem",
-                "Earth Emblem",
-                "Crown Emblem",
-            )
-        )
-
-        # Endings
-
-        self.set_rule(self.get_location("Fix Moon"), Has("Moon Fragment", 4) & (HasAll('Map Markers', 'Map') | Has('Lyre')))
-        # Scales Relic
-        self.set_rule(self.get_location('Scales Relic'), HasAll('Map Markers', 'Map', 'Fix Moon'))
-        # Crown Emblem
-        self.set_rule(self.get_location('Fix Moon Reward'), Has('Fix Moon'))
-
-        self.set_rule(self.get_location("The End"), HasAll(
-                "Sky Emblem",
-                "Sea Emblem",
-                "Earth Emblem",
-                "Crown Emblem",
-                "Lyre",
-                "Map Markers",
-                "Map",
-                "Page: Chest Two-Button Door",
-                "Page: Chest Repel Stone",
-                "Page: Chest Diamonds Wall",
-                "Page: Chest Ritual Bed",
-            )
-        )
-
-        # Crown Relic
-        self.set_rule(self.get_location('Complete Crown Constellation'), Has('The End'))
-       
-        if Goal.FULL_MOON in self.options.goals.value:
-            self.set_rule(self.get_location("Full Moon"), Has('Skull Relic')
-                & Has('Amulet Relic')
-                & Has('Fruit Relic')
-                & Has('Mirror Relic')
-                & Has('Hourglass Relic')
-                & Has('Wand Relic')
-                & Has('Scales Relic')
-                & Has('Crown Relic')
-                & Has("Yellow Orb", 7)
-                & Has("Green Orb", 7)
-                & Has("Red Orb", 7)
-                & Has("Blue Orb", 7)
-                & Has("Map")
-                & Has("Map Markers")
-            )
-
         self.set_completion_rule(HasAll(*self.options.goals.value))

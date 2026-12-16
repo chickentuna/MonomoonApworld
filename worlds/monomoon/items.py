@@ -15,7 +15,8 @@ ABILITIES = {
 }
 
 PROGRESSIVE_COUNT = {
-    'Ability: Progressive Roll': 3
+    'Ability: Progressive Roll': 3,
+    'Progressive Acorns+Squirrels': 2
 }
 
 TRAPS = {
@@ -23,6 +24,44 @@ TRAPS = {
     13001: 'Trap: Polymoon'
 }
 TRAP_NAMES = [name[len('Trap: '):] for name in TRAPS.values()]
+
+MECHANISMS = {
+    10000: 'Pulleys',
+    10001: 'Directional Blocks',
+    10002: 'Bouncy Flowers',
+    10003: 'Moon Crate',
+    10004: 'Sliding Tiles',
+    10005: 'Pull Down Platforms',
+    10006: 'Progressive Acorns+Squirrels',
+    10007: 'Blue Crystal Tiles',
+    10008: 'Green Crystal Tiles',
+    10009: 'Yellow Crystal Tiles',
+    10010: 'Crystal Tiles',
+    10011: 'Submarine',
+    10012: 'Bubble Pumps',
+    10013: 'Low Gravity Wands',
+    10014: 'Repel Stones',
+    10015: 'Spring Platforms',
+    10016: 'Moonlight Platforms',
+    10017: 'Rail Platforms',
+    10018: 'Pipe Levers',
+    10019: 'Swinging Hammers',
+    10020: 'Mech'
+}
+CREATURES = {
+    11000: 'Wind Blowers',
+    11001: 'Box Crabs',
+    11002: 'Grabbers',
+    11003: 'Moles',
+    11004: 'Porcupines',
+    11005: 'Frogs',
+    11006: 'Bumpers',
+    11007: 'Grapplers',
+    11008: 'Armadillos',
+    11009: 'Goats',
+    11010: 'LilyBads',
+    11011: 'Worms'
+}
 
 item_name_to_id: Dict[str, int] = {
     FILLER_NAME: 1
@@ -37,6 +76,10 @@ for id in ABILITIES:
     item_name_to_id[ABILITIES[id]] = id
 for id in TRAPS:
     item_name_to_id[TRAPS[id]] = id
+for id in MECHANISMS:
+    item_name_to_id[MECHANISMS[id]] = id
+for id in CREATURES:
+    item_name_to_id[CREATURES[id]] = id
 
 PAGES_WITH_DIAMOND_WALL_CLUE = {
     'Page: Chest Diamonds Wall',
@@ -53,21 +96,24 @@ class MonomoonItem(Item):
 def classification(name: str, goals:set[str]) -> ItemClassification:
     for_full_moon = ItemClassification.progression if Goal.FULL_MOON in goals else ItemClassification.filler
 
-    
     if name in ['Page: Castle Power Mechanism', 'Moon Fragment', 'Crown Emblem', 'Sky Emblem', 'Sea Emblem', 'Earth Emblem',
                 'Dragon Egg Crack', 'Braziers', 'Castle Power']:
         return ItemClassification.progression
     if name in PAGES_WITH_DIAMOND_WALL_CLUE:
-        return ItemClassification.progression
+            return ItemClassification.progression
     if 'Page: Chest' in name:
         return ItemClassification.progression
     if name in ABILITIES.values():
+        return ItemClassification.progression
+    if name in MECHANISMS.values():
+            return ItemClassification.progression
+    if name in CREATURES.values():
         return ItemClassification.progression
     if name.endswith('Relic'):
         return for_full_moon
     for col in ORB_COLOURS:
         if name.startswith(f'{col} Orb'):
-            return for_full_moon
+            return ItemClassification.progression
     if name in ['Lyre', 'Map', 'Map Markers']:
         return ItemClassification.progression | ItemClassification.useful
     if name in ['Conch']:
