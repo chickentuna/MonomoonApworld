@@ -14,12 +14,6 @@ import logging
 
 USE_JSON_LOGIC = True
 
-EVENT_NAME_REMAP = {
-    'FixMoon': 'Fix Moon',
-    'TheEnd': 'The End',
-    'FullMoon': 'Full Moon'
-}
-
 logger = logging.getLogger("Monomoon")
 handler = logging.FileHandler("monomoon_logic.log", mode="w", encoding="utf-8")
 handler.setFormatter(logging.Formatter("[%(name)s at %(asctime)s]: %(message)s"))
@@ -119,9 +113,9 @@ class MonomoonWorld(World):
         return region
 
     def rule_from_dict_with_unknown_item_filter(self, rule: dict):
-        return self.rule_from_dict(self.filter_out_unknown_items(rule))
+        return self.rule_from_dict(self.filter_out_todo(rule))
 
-    def filter_out_unknown_items(self, rule:dict):
+    def filter_out_todo(self, rule:dict):
         true_rule:dict = {
             "rule": "True_",
             "options": rule["options"],
@@ -133,7 +127,7 @@ class MonomoonWorld(World):
             return {
                 **rule,
                 "children": [
-                    self.filter_out_unknown_items(c) for c in rule["children"]
+                    self.filter_out_todo(c) for c in rule["children"]
                 ]
             }
         args = rule.get("args", {})
@@ -144,8 +138,9 @@ class MonomoonWorld(World):
 
         if "item_name" in args:
             if args["item_name"] and args["item_name"] not in self.known_items_and_events:
+                # For debugging
                 self.unknown_items.add(args["item_name"])
-                return true_rule
+
         return rule
 
     def create_regions_from(self, logic: dict) -> None:
@@ -160,9 +155,7 @@ class MonomoonWorld(World):
         for region_name, data in logic.items():
             region = regions[region_name]
             for event in data.get("events", []):
-                event_name: str = event['name']
-                event_name = EVENT_NAME_REMAP.get(event_name, event_name)
-                self.known_items_and_events.append(event_name)
+                self.known_items_and_events.append(event['name'])
 
         for region_name, data in logic.items():
             region = regions[region_name]
@@ -187,13 +180,11 @@ class MonomoonWorld(World):
                 locations_in_json.add(loc["name"])
 
             for event in data.get("events", []):
-                event_name: str = event['name']
-                event_name = EVENT_NAME_REMAP.get(event_name, event_name)
-                if event_name == 'Full Moon' and Goal.FULL_MOON not in self.options.goals.value:
+                if event['name'] == 'FullMoon' and Goal.FULL_MOON not in self.options.goals.value:
                     continue
-                loc = self.add_event(region, event_name)
+                loc = self.add_event(region, event['name'])
                 self.set_rule(loc, self.rule_from_dict_with_unknown_item_filter(event["access_rule"]))
-                events_in_json.add(event_name)
+                events_in_json.add(event['name'])
 
             for conn in data.get("connections", []):
                 if conn["name"] in connection_names:
@@ -301,4 +292,9 @@ class MonomoonWorld(World):
         return loc
 
     def set_rules(self) -> None:
-        self.set_completion_rule(HasAll(*self.options.goals.value))
+        event_from_goal = {
+            Goal.FIX_MOON: 'FixMoon',
+            Goal.THE_END: 'TheEnd',
+            Goal.FULL_MOON: 'FullMoon'
+        }
+        self.set_completion_rule(HasAll(*[event_from_goal[goal] for goal in self.options.goals.value]))
