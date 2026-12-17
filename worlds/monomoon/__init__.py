@@ -50,8 +50,20 @@ class MonomoonWorld(World):
     location_name_to_id = location_name_to_id
     origin_region_name = 'START'
     item_name_groups = item_name_groups
+    ut_can_gen_without_yaml = True
 
     def generate_early(self):
+        # Universal Tracker yaml-less options
+        re_gen_passthrough = getattr(self.multiworld, "re_gen_passthrough", {})
+        if re_gen_passthrough and self.game in re_gen_passthrough:
+            slot_data: dict[str, Any] = re_gen_passthrough[self.game]
+            for key, value in slot_data.items():
+                opt = getattr(self.options, key, None)
+                if opt is not None:
+                    setattr(self.options, key, opt.from_any(value))
+            # Don't re-roll a start
+            self.options.random_start_location.value = 0
+                    
         if self.options.start_region.value and self.options.start_region.value in logic_json:
             self.origin_region_name = self.options.start_region.value
 
@@ -94,6 +106,7 @@ class MonomoonWorld(World):
             extra["spawn_y"] = int(spawn[1])
 
         extra["apworld_version"] = self.world_version.as_simple_string()
+        extra["start_region"] = self.origin_region_name
 
         return {
             **opts,
