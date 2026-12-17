@@ -21,7 +21,9 @@ PROGRESSIVE_COUNT = {
 
 TRAPS = {
     13000: 'Trap: Drunk Moon',
-    13001: 'Trap: Polymoon'
+    13001: 'Trap: Polymoon',
+    13002: 'Trap: Inverted Moon',
+    13003: 'Trap: Earthquake'
 }
 TRAP_NAMES = [name[len('Trap: '):] for name in TRAPS.values()]
 
