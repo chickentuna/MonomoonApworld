@@ -9338,7 +9338,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2472.00024414063,
+                    2472.00024414062,
                     370.000030517578
                 ]
             }
@@ -9579,7 +9579,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2725.00024414063,
+                    2725.00024414062,
                     435.0
                 ]
             }
@@ -11793,19 +11793,41 @@
             {
                 "name": "ForestAcornLiftButton",
                 "access_rule": {
-                    "rule": "Has",
-                    "options": [
+                    "rule": "And",
+                    "options": [],
+                    "filtered_resolution": false,
+                    "children": [
                         {
-                            "option": "worlds.monomoon.options.ShuffleMechanisms",
-                            "value": 1,
-                            "operator": "eq"
+                            "rule": "Has",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "args": {
+                                "item_name": "Progressive Acorns+Squirrels",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleAbilities",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "args": {
+                                "item_name": "Ability: Extended Bounds",
+                                "count": 1
+                            }
                         }
-                    ],
-                    "filtered_resolution": true,
-                    "args": {
-                        "item_name": "Progressive Acorns+Squirrels",
-                        "count": 1
-                    }
+                    ]
                 }
             }
         ],
@@ -11916,9 +11938,41 @@
             {
                 "name": "ForestWaterWheelButton",
                 "access_rule": {
-                    "rule": "True_",
+                    "rule": "And",
                     "options": [],
-                    "filtered_resolution": false
+                    "filtered_resolution": false,
+                    "children": [
+                        {
+                            "rule": "Has",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "args": {
+                                "item_name": "Progressive Acorns+Squirrels",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleAbilities",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "args": {
+                                "item_name": "Ability: Extended Bounds",
+                                "count": 1
+                            }
+                        }
+                    ]
                 }
             }
         ],
@@ -12077,6 +12131,21 @@
                                         "item_name": "ForestButtonSoloAcorn",
                                         "count": 1
                                     }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ShuffleAbilities",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": true,
+                                    "args": {
+                                        "item_name": "Ability: Extended Bounds",
+                                        "count": 1
+                                    }
                                 }
                             ]
                         },
@@ -12211,13 +12280,35 @@
                 "name": "ForestCampfireYuri -> ForestCheckpointAboveCampfire",
                 "connects": "ForestCheckpointAboveCampfire",
                 "access_rule": {
-                    "rule": "Has",
+                    "rule": "And",
                     "options": [],
                     "filtered_resolution": false,
-                    "args": {
-                        "item_name": "ForestAcornForCampfire",
-                        "count": 1
-                    }
+                    "children": [
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "ForestAcornForCampfire",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleAbilities",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "args": {
+                                "item_name": "Ability: Extended Bounds",
+                                "count": 1
+                            }
+                        }
+                    ]
                 }
             },
             {
@@ -12377,19 +12468,41 @@
                 "name": "ForestCheckpointAboveCampfire -> ForestPillarRegion",
                 "connects": "ForestPillarRegion",
                 "access_rule": {
-                    "rule": "Has",
-                    "options": [
+                    "rule": "And",
+                    "options": [],
+                    "filtered_resolution": false,
+                    "children": [
                         {
-                            "option": "worlds.monomoon.options.ShuffleMechanisms",
-                            "value": 1,
-                            "operator": "eq"
+                            "rule": "Has",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "args": {
+                                "item_name": "Progressive Acorns+Squirrels",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleAbilities",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "args": {
+                                "item_name": "Ability: Extended Bounds",
+                                "count": 1
+                            }
                         }
-                    ],
-                    "filtered_resolution": true,
-                    "args": {
-                        "item_name": "Progressive Acorns+Squirrels",
-                        "count": 1
-                    }
+                    ]
                 }
             },
             {
@@ -12522,6 +12635,21 @@
                                     "filtered_resolution": false,
                                     "args": {
                                         "item_name": "ForestButtonSoloAcorn",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ShuffleAbilities",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": true,
+                                    "args": {
+                                        "item_name": "Ability: Extended Bounds",
                                         "count": 1
                                     }
                                 }
@@ -15935,7 +16063,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2236.00024414063,
+                    2236.00024414062,
                     439.000030517578
                 ]
             }
@@ -16996,7 +17124,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2670.00024414063,
+                    2670.00024414062,
                     648.000061035156
                 ]
             }
@@ -17056,7 +17184,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2505.00024414063,
+                    2505.00024414062,
                     547.0
                 ]
             }
@@ -17921,7 +18049,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2348.00024414063,
+                    2348.00024414062,
                     557.000061035156
                 ]
             }
@@ -18831,7 +18959,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2612.00024414063,
+                    2612.00024414062,
                     684.000061035156
                 ]
             }
@@ -19264,7 +19392,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2240.00024414063,
+                    2240.00024414062,
                     739.000061035156
                 ]
             }
@@ -19465,7 +19593,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2736.00024414063,
+                    2736.00024414062,
                     773.000061035156
                 ]
             }
@@ -23805,7 +23933,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2462.00024414063,
+                    2462.00024414062,
                     1153.99963378906
                 ]
             }
@@ -23899,7 +24027,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2201.00024414063,
+                    2201.00024414062,
                     1156.99963378906
                 ]
             }
@@ -24182,7 +24310,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2108.00024414063,
+                    2108.00024414062,
                     1106.99975585938
                 ]
             },
@@ -24255,7 +24383,7 @@
                     ]
                 },
                 "pos": [
-                    1981.00024414063,
+                    1981.00024414062,
                     1104.99975585938
                 ]
             }
@@ -30268,7 +30396,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    3177.00024414063,
+                    3177.00024414062,
                     1004.00006103516
                 ]
             }
@@ -30728,7 +30856,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2630.00024414063,
+                    2630.00024414062,
                     979.000061035156
                 ]
             }
@@ -31075,7 +31203,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2821.00024414063,
+                    2821.00024414062,
                     805.000061035156
                 ]
             }
@@ -31242,7 +31370,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2660.00024414063,
+                    2660.00024414062,
                     822.0
                 ]
             },
@@ -31404,7 +31532,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2595.00024414063,
+                    2595.00024414062,
                     1104.0
                 ]
             }
@@ -32730,7 +32858,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    3045.00024414063,
+                    3045.00024414062,
                     1097.0
                 ]
             }
@@ -32940,7 +33068,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    3024.00024414063,
+                    3024.00024414062,
                     972.0
                 ]
             }
@@ -33209,6 +33337,145 @@
                         "item_name": "ActivateYellowCrystalGenerator",
                         "count": 1
                     }
+                }
+            },
+            {
+                "name": "CrystalTiles",
+                "access_rule": {
+                    "rule": "And",
+                    "options": [],
+                    "filtered_resolution": false,
+                    "children": [
+                        {
+                            "rule": "Or",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "children": [
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.SplitCrystalTiles",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Yellow Crystal Tiles",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.SplitCrystalTiles",
+                                            "value": 0,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Crystal Tiles",
+                                        "count": 1
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "rule": "Or",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "children": [
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.SplitCrystalTiles",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Blue Crystal Tiles",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.SplitCrystalTiles",
+                                            "value": 0,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Crystal Tiles",
+                                        "count": 1
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "rule": "Or",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "children": [
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.SplitCrystalTiles",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Green Crystal Tiles",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.SplitCrystalTiles",
+                                            "value": 0,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Crystal Tiles",
+                                        "count": 1
+                                    }
+                                }
+                            ]
+                        }
+                    ]
                 }
             },
             {
@@ -33691,7 +33958,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2911.00024414063,
+                    2911.00024414062,
                     894.000061035156
                 ]
             }
@@ -34299,7 +34566,7 @@
                     ]
                 },
                 "pos": [
-                    3464.00024414063,
+                    3464.00024414062,
                     437.0
                 ]
             }
@@ -34512,7 +34779,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    3448.00024414063,
+                    3448.00024414062,
                     529.0
                 ]
             }
@@ -35251,7 +35518,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    3103.00024414063,
+                    3103.00024414062,
                     780.0
                 ]
             }
