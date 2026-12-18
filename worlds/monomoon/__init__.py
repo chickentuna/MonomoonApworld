@@ -294,7 +294,7 @@ class MonomoonWorld(World):
     def set_rules(self) -> None:
         event_from_goal = {
             Goal.FIX_MOON: 'FixMoon',
-            Goal.THE_END: 'TheEnd',
+            Goal.CROWN: 'Crown',
             Goal.FULL_MOON: 'FullMoon'
         }
         self.set_completion_rule(HasAll(*[event_from_goal[goal] for goal in self.options.goals.value]))
