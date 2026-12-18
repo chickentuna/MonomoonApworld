@@ -47,5 +47,5 @@ ORB_COLOURS = ['Red', 'Yellow', 'Blue', 'Green']
 
 class Goal:
     FIX_MOON = 'Fix Moon'
-    THE_END = 'The End'
+    CROWN = 'Crown'
     FULL_MOON = 'Full Moon'

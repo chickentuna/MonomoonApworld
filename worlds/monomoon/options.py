@@ -9,10 +9,10 @@ class Goals(OptionSet):
     """
     Pick any combination of goals, they can all be performed independantly.
     - **Fix Moon:** Collect the four moon fragment items and fix the moon.
-    - **The End**: Collect all emblems, pots, chests, and fountains, then complete the crown constellation.
+    - **Crown**: Collect all emblems, pots, chests, and fountains, then complete the crown constellation.
     - **Full Moon:** Collect all relics and 28 orbs and hatch the dragon.
     """
-    valid_keys=[Goal.FIX_MOON, Goal.THE_END, Goal.FULL_MOON]
+    valid_keys=[Goal.FIX_MOON, Goal.CROWN, Goal.FULL_MOON]
     display_name = 'Goal'
     default = { Goal.FIX_MOON }
 
