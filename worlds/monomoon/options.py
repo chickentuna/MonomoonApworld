@@ -66,7 +66,7 @@ class TrapPercentage(Range):
     default = 20
 
 class RandomizePuzzles(DefaultOnToggle):
-    """ Randomize the solution for the Castle Power Switch.
+    """ Randomize the solution for the Castle Power Switch and the Diamond Wall.
     TODO: Engineer's tower, wand trial, melodies"""
     display_name = "Randomize puzzle solutions"
 

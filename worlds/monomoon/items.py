@@ -88,7 +88,8 @@ PAGES_WITH_DIAMOND_WALL_CLUE = {
     'Page: Telescopes',
     'Page: Waterworks Water Wheel',
     'Page: Slide',
-    'Page: Ending'
+    'Page: Ending',
+    'Page: Constellation Owl'
 }
 
 

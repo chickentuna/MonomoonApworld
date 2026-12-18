@@ -2,7 +2,7 @@ from test.bases import WorldTestBase
 from worlds.monomoon.test import MonomoonTestBase
 from Options import OptionError
 from ..constants import logic_json
-from ..options import CheckpointSanity, Goals, ShuffleAbilities, StartWithMap, ProgressiveRoll, RandomStartLocation
+from ..options import CheckpointSanity, Goals, MonomoonOptions, ShuffleAbilities, ShuffleCreatures, ShuffleMechanisms, StartWithMap, ProgressiveRoll, RandomStartLocation
 from Fill import distribute_items_restrictive
 
 class TestTooManyShuffles(MonomoonTestBase):
@@ -27,6 +27,8 @@ class TestMax(MonomoonTestBase):
     
     options = {
         "shuffle_abilities": ShuffleAbilities.option_true,
+        'shuffle_creatures': ShuffleCreatures.option_true,
+        'shuffle_mechanisms': ShuffleMechanisms.option_true,
         "progressive_roll": ProgressiveRoll.option_true,
         "checkpoint_sanity": CheckpointSanity.option_true,
         "start_with_map": StartWithMap.option_false,
@@ -35,7 +37,7 @@ class TestMax(MonomoonTestBase):
     }
 
     #TODO: this isn't a test, move it to util scripts or something
-    def print_percentage_of_beatable_per_region(self):
+    def test_print_percentage_of_beatable_per_region(self):
         return
         success_count = {}
         
