@@ -55,17 +55,17 @@ class MonomoonWorld(World):
                 opt = getattr(self.options, key, None)
                 if opt is not None:
                     setattr(self.options, key, opt.from_any(value))
-            # Don't re-roll a start
-            self.options.random_start_location.value = 0
-                    
-        if self.options.start_region.value and self.options.start_region.value in logic_json:
-            self.origin_region_name = self.options.start_region.value
 
         if not self.options.goals:
             raise OptionError('You must pick at least one goal')
 
+        if self.options.start_region.value and self.options.start_region.value in logic_json:
+            self.origin_region_name = self.options.start_region.value
+            return
+        
         if not self.options.random_start_location:
             return
+
         # Rando start
         logic = logic_json
         regions_with_spawnpoint = []

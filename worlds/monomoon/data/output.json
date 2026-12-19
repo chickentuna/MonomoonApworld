@@ -30234,7 +30234,12 @@
         ],
         "locations": [],
         "events": [],
-        "spawnpoint": null
+        "spawnpoint": {
+            "pos": [
+                9733,
+                1955
+            ]
+        }
     },
     "CityRailPulleyRoom": {
         "connections": [
