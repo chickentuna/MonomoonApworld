@@ -90,7 +90,8 @@ class MonomoonWorld(World):
             "moon_script_only",
             "start_with_map",
             "progressive_roll",
-            "randomize_puzzles"
+            "randomize_puzzles",
+            "disguise_traps"
         )
 
         extra: dict[str, Any] = {}

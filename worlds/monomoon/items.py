@@ -99,7 +99,7 @@ class MonomoonItem(Item):
 def classification(name: str, goals:set[str]) -> ItemClassification:
     for_full_moon = ItemClassification.progression if Goal.FULL_MOON in goals else ItemClassification.filler
 
-    if name in ['Page: Engineers Tower', 'Page: Castle Power Mechanism', 'Moon Fragment', 'Crown Emblem', 'Sky Emblem', 'Sea Emblem', 'Earth Emblem',
+    if name in ['Page: Engineers Tower', 'Page: Castle Power Mechanism', 'Page: Sky Dragon Puzzle Hint','Moon Fragment', 'Crown Emblem', 'Sky Emblem', 'Sea Emblem', 'Earth Emblem',
                 'Dragon Egg Crack', 'Braziers', 'Castle Power']:
         return ItemClassification.progression
     if name in PAGES_WITH_DIAMOND_WALL_CLUE:

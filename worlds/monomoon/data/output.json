@@ -3795,7 +3795,20 @@
             }
         ],
         "locations": [],
-        "events": [],
+        "events": [
+            {
+                "name": "GladeBrazier",
+                "access_rule": {
+                    "rule": "Has",
+                    "options": [],
+                    "filtered_resoltuion": false,
+                    "args": {
+                        "item_name": "Braziers",
+                        "count": 1
+                    }
+                }
+            }
+        ],
         "spawnpoint": null
     },
     "GladeWestPostBrazier": {
@@ -4928,7 +4941,20 @@
             }
         ],
         "locations": [],
-        "events": [],
+        "events": [
+            {
+                "name": "CastleBrazier",
+                "access_rule": {
+                    "rule": "Has",
+                    "options": [],
+                    "filtered_resoltuion": false,
+                    "args": {
+                        "item_name": "Braziers",
+                        "count": 1
+                    }
+                }
+            }
+        ],
         "spawnpoint": null
     },
     "CastleSpireBase": {
@@ -17461,9 +17487,13 @@
             {
                 "name": "LabBrazierAccess",
                 "access_rule": {
-                    "rule": "True_",
+                    "rule": "Has",
                     "options": [],
-                    "filtered_resolution": false
+                    "filtered_resoltuion": false,
+                    "args": {
+                        "item_name": "Braziers",
+                        "count": 1
+                    }
                 }
             }
         ],
@@ -21485,7 +21515,20 @@
                 ]
             }
         ],
-        "events": [],
+        "events": [
+            {
+                "name": "CatacombsBraziers",
+                "access_rule": {
+                    "rule": "Has",
+                    "options": [],
+                    "filtered_resoltuion": false,
+                    "args": {
+                        "item_name": "Braziers",
+                        "count": 1
+                    }
+                }
+            }
+        ],
         "spawnpoint": null
     },
     "TundraPainting": {
@@ -30071,21 +30114,93 @@
             {
                 "name": "ElevatorButtons",
                 "access_rule": {
-                    "rule": "True_",
+                    "rule": "Has",
                     "options": [],
-                    "filtered_resolution": false
+                    "filtered_resoltuion": false,
+                    "args": {
+                        "item_name": "Page: Sky Dragon Puzzle Hint",
+                        "count": 1
+                    }
                 }
             },
             {
                 "name": "ElevatorSecretFloorButton",
                 "access_rule": {
-                    "rule": "Has",
+                    "rule": "And",
                     "options": [],
                     "filtered_resolution": false,
-                    "args": {
-                        "item_name": "ElevatorButtons",
-                        "count": 1
-                    }
+                    "children": [
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "ElevatorButtons",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Or",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "children": [
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "GladeBrazier",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "CastleBrazier",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "ForestSkyDragonBrazier",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "LabBrazierAccess",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "SwampBurnNorthEastThorns",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "CatacombsBraziers",
+                                        "count": 1
+                                    }
+                                }
+                            ]
+                        }
+                    ]
                 }
             }
         ],

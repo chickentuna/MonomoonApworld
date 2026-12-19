@@ -58,6 +58,10 @@ class ProgressiveRoll(DefaultOnToggle):
     display_name = "Progressive roll"
 
 
+class DisguiseTraps(Toggle):
+    """Disguise in game trap sprites as other progression items. Look carefully to discern whether an item is a trap or not."""
+    display_name = "Disguise traps"
+
 class TrapPercentage(Range):
     """Replaces junk items with traps, at the specified rate."""
     display_name = "Trap Percentage"
@@ -110,6 +114,7 @@ class MonomoonOptions(PerGameCommonOptions):
     progressive_roll: ProgressiveRoll
     trap_percentage: TrapPercentage
     trap_weights: TrapWeights
+    disguise_traps: DisguiseTraps
     randomize_puzzles: RandomizePuzzles
     start_region: StartRegion
     split_crystal_tiles: SplitCrystalTiles
