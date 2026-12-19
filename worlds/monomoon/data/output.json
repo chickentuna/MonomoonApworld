@@ -19975,6 +19975,21 @@
                                     }
                                 }
                             ]
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleAbilities",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "args": {
+                                "item_name": "Ability: Extended Bounds",
+                                "count": 1
+                            }
                         }
                     ]
                 }
