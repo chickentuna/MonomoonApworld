@@ -14769,91 +14769,19 @@
                 "name": "CoastBeforeGrapplerMaze -> CoastGrapplerOrb",
                 "connects": "CoastGrapplerOrb",
                 "access_rule": {
-                    "rule": "Or",
-                    "options": [],
-                    "filtered_resolution": false,
-                    "children": [
+                    "rule": "Has",
+                    "options": [
                         {
-                            "rule": "Has",
-                            "options": [
-                                {
-                                    "option": "worlds.monomoon.options.ShuffleAbilities",
-                                    "value": 1,
-                                    "operator": "eq"
-                                }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Ability: Self Infusion",
-                                "count": 1
-                            }
-                        },
-                        {
-                            "rule": "And",
-                            "options": [],
-                            "filtered_resolution": false,
-                            "children": [
-                                {
-                                    "rule": "Has",
-                                    "options": [
-                                        {
-                                            "option": "worlds.monomoon.options.ShuffleAbilities",
-                                            "value": 1,
-                                            "operator": "eq"
-                                        }
-                                    ],
-                                    "filtered_resolution": true,
-                                    "args": {
-                                        "item_name": "Ability: Dizzy",
-                                        "count": 1
-                                    }
-                                },
-                                {
-                                    "rule": "Or",
-                                    "options": [
-                                        {
-                                            "option": "worlds.monomoon.options.ShuffleAbilities",
-                                            "value": 1,
-                                            "operator": "eq"
-                                        }
-                                    ],
-                                    "filtered_resolution": true,
-                                    "children": [
-                                        {
-                                            "rule": "Has",
-                                            "options": [
-                                                {
-                                                    "option": "worlds.monomoon.options.ProgressiveRoll",
-                                                    "value": 1,
-                                                    "operator": "eq"
-                                                }
-                                            ],
-                                            "filtered_resolution": false,
-                                            "args": {
-                                                "item_name": "Ability: Progressive Roll",
-                                                "count": 1
-                                            }
-                                        },
-                                        {
-                                            "rule": "Has",
-                                            "options": [
-                                                {
-                                                    "option": "worlds.monomoon.options.ProgressiveRoll",
-                                                    "value": 0,
-                                                    "operator": "eq"
-                                                }
-                                            ],
-                                            "filtered_resolution": false,
-                                            "args": {
-                                                "item_name": "Ability: Roll",
-                                                "count": 1
-                                            }
-                                        }
-                                    ]
-                                }
-                            ]
+                            "option": "worlds.monomoon.options.ShuffleAbilities",
+                            "value": 1,
+                            "operator": "eq"
                         }
-                    ]
+                    ],
+                    "filtered_resolution": true,
+                    "args": {
+                        "item_name": "Ability: Self Infusion",
+                        "count": 1
+                    }
                 }
             },
             {
