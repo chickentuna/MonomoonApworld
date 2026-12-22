@@ -289,13 +289,35 @@
                 "name": "GladeCastleEntrance -> LabMoonshardMap",
                 "connects": "LabMoonshardMap",
                 "access_rule": {
-                    "rule": "Has",
+                    "rule": "And",
                     "options": [],
                     "filtered_resolution": false,
-                    "args": {
-                        "item_name": "LabGladeDoorSwitch",
-                        "count": 1
-                    }
+                    "children": [
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "LabGladeDoorSwitch",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleAbilities",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "args": {
+                                "item_name": "Ability: Extended Bounds",
+                                "count": 1
+                            }
+                        }
+                    ]
                 }
             }
         ],
@@ -9415,13 +9437,9 @@
                 "name": "CliffsObservatory -> CliffsPower",
                 "connects": "CliffsPower",
                 "access_rule": {
-                    "rule": "Has",
+                    "rule": "True_",
                     "options": [],
-                    "filtered_resoltuion": false,
-                    "args": {
-                        "item_name": "Map",
-                        "count": 1
-                    }
+                    "filtered_resolution": false
                 }
             },
             {
@@ -11854,6 +11872,49 @@
                                 "item_name": "Ability: Self Infusion",
                                 "count": 1
                             }
+                        },
+                        {
+                            "rule": "Or",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleAbilities",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "children": [
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ProgressiveRoll",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Ability: Progressive Roll",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ProgressiveRoll",
+                                            "value": 0,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Ability: Roll",
+                                        "count": 1
+                                    }
+                                }
+                            ]
                         }
                     ]
                 }
@@ -16890,13 +16951,35 @@
                 "name": "LabMoonshardMap -> GladeCastleEntrance",
                 "connects": "GladeCastleEntrance",
                 "access_rule": {
-                    "rule": "Has",
+                    "rule": "And",
                     "options": [],
                     "filtered_resolution": false,
-                    "args": {
-                        "item_name": "LabGladeDoorSwitch",
-                        "count": 1
-                    }
+                    "children": [
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "LabGladeDoorSwitch",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleAbilities",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "args": {
+                                "item_name": "Ability: Extended Bounds",
+                                "count": 1
+                            }
+                        }
+                    ]
                 }
             },
             {
@@ -17550,19 +17633,35 @@
                 "name": "LabMoonCratePath -> LabCatacombsPath",
                 "connects": "LabCatacombsPath",
                 "access_rule": {
-                    "rule": "Has",
-                    "options": [
+                    "rule": "And",
+                    "options": [],
+                    "filtered_resolution": false,
+                    "children": [
                         {
-                            "option": "worlds.monomoon.options.ShuffleMechanisms",
-                            "value": 1,
-                            "operator": "eq"
+                            "rule": "Has",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "args": {
+                                "item_name": "Pulleys",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "LabPulleyButton",
+                                "count": 1
+                            }
                         }
-                    ],
-                    "filtered_resolution": true,
-                    "args": {
-                        "item_name": "Pulleys",
-                        "count": 1
-                    }
+                    ]
                 }
             },
             {
@@ -19956,7 +20055,7 @@
                                     "filtered_resolution": false,
                                     "args": {
                                         "item_name": "Ability: Progressive Roll",
-                                        "count": 2
+                                        "count": 1
                                     }
                                 },
                                 {
@@ -30057,13 +30156,9 @@
             {
                 "name": "ElevatorButtons",
                 "access_rule": {
-                    "rule": "Has",
+                    "rule": "True_",
                     "options": [],
-                    "filtered_resoltuion": false,
-                    "args": {
-                        "item_name": "Page: Sky Dragon Puzzle Hint",
-                        "count": 1
-                    }
+                    "filtered_resolution": false
                 }
             },
             {
@@ -30142,6 +30237,15 @@
                                     }
                                 }
                             ]
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resoltuion": false,
+                            "args": {
+                                "item_name": "Page: Sky Dragon Puzzle Hint",
+                                "count": 1
+                            }
                         }
                     ]
                 }
@@ -33943,217 +34047,204 @@
                 "name": "City Red Orb (28,5)",
                 "id": 3201,
                 "access_rule": {
-                    "rule": "Or",
+                    "rule": "And",
                     "options": [],
                     "filtered_resolution": false,
                     "children": [
                         {
-                            "rule": "Has",
-                            "options": [
-                                {
-                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                    "value": 1,
-                                    "operator": "eq"
-                                }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Crystal Tiles",
-                                "count": 1
-                            }
-                        },
-                        {
-                            "rule": "And",
+                            "rule": "Or",
                             "options": [],
                             "filtered_resolution": false,
                             "children": [
                                 {
-                                    "rule": "Or",
-                                    "options": [],
-                                    "filtered_resolution": false,
-                                    "children": [
+                                    "rule": "Has",
+                                    "options": [
                                         {
-                                            "rule": "Has",
-                                            "options": [
-                                                {
-                                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                                    "value": 0,
-                                                    "operator": "eq"
-                                                }
-                                            ],
-                                            "filtered_resolution": false,
-                                            "args": {
-                                                "item_name": "YellowCrystalTiles",
-                                                "count": 1
-                                            }
-                                        },
-                                        {
-                                            "rule": "Has",
-                                            "options": [
-                                                {
-                                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                                    "value": 1,
-                                                    "operator": "eq"
-                                                },
-                                                {
-                                                    "option": "worlds.monomoon.options.SplitCrystalTiles",
-                                                    "value": 1,
-                                                    "operator": "eq"
-                                                }
-                                            ],
-                                            "filtered_resolution": false,
-                                            "args": {
-                                                "item_name": "Yellow Crystal Tiles",
-                                                "count": 1
-                                            }
-                                        },
-                                        {
-                                            "rule": "Has",
-                                            "options": [
-                                                {
-                                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                                    "value": 1,
-                                                    "operator": "eq"
-                                                },
-                                                {
-                                                    "option": "worlds.monomoon.options.SplitCrystalTiles",
-                                                    "value": 0,
-                                                    "operator": "eq"
-                                                }
-                                            ],
-                                            "filtered_resolution": false,
-                                            "args": {
-                                                "item_name": "Crystal Tiles",
-                                                "count": 1
-                                            }
+                                            "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                            "value": 0,
+                                            "operator": "eq"
                                         }
-                                    ]
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "YellowCrystalTiles",
+                                        "count": 1
+                                    }
                                 },
                                 {
-                                    "rule": "Or",
-                                    "options": [],
-                                    "filtered_resolution": false,
-                                    "children": [
+                                    "rule": "Has",
+                                    "options": [
                                         {
-                                            "rule": "Has",
-                                            "options": [
-                                                {
-                                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                                    "value": 0,
-                                                    "operator": "eq"
-                                                }
-                                            ],
-                                            "filtered_resolution": false,
-                                            "args": {
-                                                "item_name": "GreenCrystalTiles",
-                                                "count": 1
-                                            }
+                                            "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                            "value": 1,
+                                            "operator": "eq"
                                         },
                                         {
-                                            "rule": "Has",
-                                            "options": [
-                                                {
-                                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                                    "value": 1,
-                                                    "operator": "eq"
-                                                },
-                                                {
-                                                    "option": "worlds.monomoon.options.SplitCrystalTiles",
-                                                    "value": 1,
-                                                    "operator": "eq"
-                                                }
-                                            ],
-                                            "filtered_resolution": false,
-                                            "args": {
-                                                "item_name": "Green Crystal Tiles",
-                                                "count": 1
-                                            }
-                                        },
-                                        {
-                                            "rule": "Has",
-                                            "options": [
-                                                {
-                                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                                    "value": 1,
-                                                    "operator": "eq"
-                                                },
-                                                {
-                                                    "option": "worlds.monomoon.options.SplitCrystalTiles",
-                                                    "value": 0,
-                                                    "operator": "eq"
-                                                }
-                                            ],
-                                            "filtered_resolution": false,
-                                            "args": {
-                                                "item_name": "Crystal Tiles",
-                                                "count": 1
-                                            }
+                                            "option": "worlds.monomoon.options.SplitCrystalTiles",
+                                            "value": 1,
+                                            "operator": "eq"
                                         }
-                                    ]
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Yellow Crystal Tiles",
+                                        "count": 1
+                                    }
                                 },
                                 {
-                                    "rule": "Or",
-                                    "options": [],
-                                    "filtered_resolution": false,
-                                    "children": [
+                                    "rule": "Has",
+                                    "options": [
                                         {
-                                            "rule": "Has",
-                                            "options": [
-                                                {
-                                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                                    "value": 0,
-                                                    "operator": "eq"
-                                                }
-                                            ],
-                                            "filtered_resolution": false,
-                                            "args": {
-                                                "item_name": "BlueCrystalTiles",
-                                                "count": 1
-                                            }
+                                            "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                            "value": 1,
+                                            "operator": "eq"
                                         },
                                         {
-                                            "rule": "Has",
-                                            "options": [
-                                                {
-                                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                                    "value": 1,
-                                                    "operator": "eq"
-                                                },
-                                                {
-                                                    "option": "worlds.monomoon.options.SplitCrystalTiles",
-                                                    "value": 1,
-                                                    "operator": "eq"
-                                                }
-                                            ],
-                                            "filtered_resolution": false,
-                                            "args": {
-                                                "item_name": "Blue Crystal Tiles",
-                                                "count": 1
-                                            }
-                                        },
-                                        {
-                                            "rule": "Has",
-                                            "options": [
-                                                {
-                                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                                    "value": 1,
-                                                    "operator": "eq"
-                                                },
-                                                {
-                                                    "option": "worlds.monomoon.options.SplitCrystalTiles",
-                                                    "value": 0,
-                                                    "operator": "eq"
-                                                }
-                                            ],
-                                            "filtered_resolution": false,
-                                            "args": {
-                                                "item_name": "Crystal Tiles",
-                                                "count": 1
-                                            }
+                                            "option": "worlds.monomoon.options.SplitCrystalTiles",
+                                            "value": 0,
+                                            "operator": "eq"
                                         }
-                                    ]
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Crystal Tiles",
+                                        "count": 1
+                                    }
                                 }
                             ]
+                        },
+                        {
+                            "rule": "Or",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "children": [
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                            "value": 0,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "GreenCrystalTiles",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        },
+                                        {
+                                            "option": "worlds.monomoon.options.SplitCrystalTiles",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Green Crystal Tiles",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        },
+                                        {
+                                            "option": "worlds.monomoon.options.SplitCrystalTiles",
+                                            "value": 0,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Crystal Tiles",
+                                        "count": 1
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "rule": "Or",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "children": [
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                            "value": 0,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "BlueCrystalTiles",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        },
+                                        {
+                                            "option": "worlds.monomoon.options.SplitCrystalTiles",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Blue Crystal Tiles",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        },
+                                        {
+                                            "option": "worlds.monomoon.options.SplitCrystalTiles",
+                                            "value": 0,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Crystal Tiles",
+                                        "count": 1
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "CitySouthDistrictGear",
+                                "count": 1
+                            }
                         }
                     ]
                 },
