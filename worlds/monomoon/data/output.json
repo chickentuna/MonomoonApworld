@@ -38456,16 +38456,12 @@
                 }
             },
             {
-                "name": "SwampNearCoastArmadilloWall -> SwampFireGravOrb",
-                "connects": "SwampFireGravOrb",
+                "name": "SwampNearCoastArmadilloWall -> SwampNearCoastFeather",
+                "connects": "SwampNearCoastFeather",
                 "access_rule": {
-                    "rule": "Has",
+                    "rule": "True_",
                     "options": [],
-                    "filtered_resolution": false,
-                    "args": {
-                        "item_name": "SwampBurnNorthWestThorns",
-                        "count": 1
-                    }
+                    "filtered_resolution": false
                 }
             },
             {
@@ -38496,65 +38492,6 @@
                         }
                     ]
                 }
-            },
-            {
-                "name": "SwampNearCoastArmadilloWall -> SwampNearCoastFeather",
-                "connects": "SwampNearCoastFeather",
-                "access_rule": {
-                    "rule": "And",
-                    "options": [],
-                    "filtered_resolution": false,
-                    "children": [
-                        {
-                            "rule": "Has",
-                            "options": [],
-                            "filtered_resolution": false,
-                            "args": {
-                                "item_name": "SwampNorthWestDoorButtonA",
-                                "count": 1
-                            }
-                        },
-                        {
-                            "rule": "Has",
-                            "options": [],
-                            "filtered_resolution": false,
-                            "args": {
-                                "item_name": "SwampNorthWestDoorButtonB",
-                                "count": 1
-                            }
-                        },
-                        {
-                            "rule": "Has",
-                            "options": [
-                                {
-                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                    "value": 1,
-                                    "operator": "eq"
-                                }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Spring Platforms",
-                                "count": 1
-                            }
-                        },
-                        {
-                            "rule": "Has",
-                            "options": [
-                                {
-                                    "option": "worlds.monomoon.options.ShuffleAbilities",
-                                    "value": 1,
-                                    "operator": "eq"
-                                }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Ability: Extended Bounds",
-                                "count": 1
-                            }
-                        }
-                    ]
-                }
             }
         ],
         "locations": [],
@@ -38566,7 +38503,46 @@
                     "options": [],
                     "filtered_resolution": false
                 }
+            }
+        ],
+        "spawnpoint": null
+    },
+    "SwampFireGravOrbAccess": {
+        "connections": [
+            {
+                "name": "SwampFireGravOrbAccess -> SwampFireGravOrb",
+                "connects": "SwampFireGravOrb",
+                "access_rule": {
+                    "rule": "Has",
+                    "options": [],
+                    "filtered_resolution": false,
+                    "args": {
+                        "item_name": "SwampBurnNorthWestThorns",
+                        "count": 1
+                    }
+                }
             },
+            {
+                "name": "SwampFireGravOrbAccess -> SwampCoastArmadilloWallRight",
+                "connects": "SwampCoastArmadilloWallRight",
+                "access_rule": {
+                    "rule": "True_",
+                    "options": [],
+                    "filtered_resolution": false
+                }
+            },
+            {
+                "name": "SwampFireGravOrbAccess -> SwampNearCoastArmadilloWall",
+                "connects": "SwampNearCoastArmadilloWall",
+                "access_rule": {
+                    "rule": "True_",
+                    "options": [],
+                    "filtered_resolution": false
+                }
+            }
+        ],
+        "locations": [],
+        "events": [
             {
                 "name": "SwampBurnNorthWestThorns",
                 "access_rule": {
@@ -38610,31 +38586,13 @@
     "SwampNearCoastFeather": {
         "connections": [
             {
-                "name": "SwampNearCoastFeather -> SwampNearCoastArmadilloWall",
-                "connects": "SwampNearCoastArmadilloWall",
+                "name": "SwampNearCoastFeather -> SwampFireGravOrbAccess",
+                "connects": "SwampFireGravOrbAccess",
                 "access_rule": {
                     "rule": "And",
                     "options": [],
                     "filtered_resolution": false,
                     "children": [
-                        {
-                            "rule": "Has",
-                            "options": [],
-                            "filtered_resolution": false,
-                            "args": {
-                                "item_name": "SwampNorthWestDoorButtonA",
-                                "count": 1
-                            }
-                        },
-                        {
-                            "rule": "Has",
-                            "options": [],
-                            "filtered_resolution": false,
-                            "args": {
-                                "item_name": "SwampNorthWestDoorButtonB",
-                                "count": 1
-                            }
-                        },
                         {
                             "rule": "Has",
                             "options": [
@@ -38651,7 +38609,7 @@
                             }
                         },
                         {
-                            "rule": "Has",
+                            "rule": "Or",
                             "options": [
                                 {
                                     "option": "worlds.monomoon.options.ShuffleAbilities",
@@ -38660,12 +38618,78 @@
                                 }
                             ],
                             "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Ability: Extended Bounds",
-                                "count": 1
-                            }
+                            "children": [
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ProgressiveRoll",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Ability: Progressive Roll",
+                                        "count": 3
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ProgressiveRoll",
+                                            "value": 0,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Ability: Roll",
+                                        "count": 1
+                                    }
+                                }
+                            ]
                         }
                     ]
+                }
+            },
+            {
+                "name": "SwampNearCoastFeather -> SwampCoastArmadilloWallRight",
+                "connects": "SwampCoastArmadilloWallRight",
+                "access_rule": {
+                    "rule": "Has",
+                    "options": [
+                        {
+                            "option": "worlds.monomoon.options.ShuffleMechanisms",
+                            "value": 1,
+                            "operator": "eq"
+                        }
+                    ],
+                    "filtered_resolution": true,
+                    "args": {
+                        "item_name": "Spring Platforms",
+                        "count": 1
+                    }
+                }
+            },
+            {
+                "name": "SwampNearCoastFeather -> SwampNearCoastArmadilloWall",
+                "connects": "SwampNearCoastArmadilloWall",
+                "access_rule": {
+                    "rule": "Has",
+                    "options": [
+                        {
+                            "option": "worlds.monomoon.options.ShuffleMechanisms",
+                            "value": 1,
+                            "operator": "eq"
+                        }
+                    ],
+                    "filtered_resolution": true,
+                    "args": {
+                        "item_name": "Spring Platforms",
+                        "count": 1
+                    }
                 }
             }
         ],
@@ -38674,9 +38698,19 @@
                 "name": "Swamp Quill (3,9)",
                 "id": 2012,
                 "access_rule": {
-                    "rule": "True_",
-                    "options": [],
-                    "filtered_resolution": false
+                    "rule": "Has",
+                    "options": [
+                        {
+                            "option": "worlds.monomoon.options.ShuffleMechanisms",
+                            "value": 1,
+                            "operator": "eq"
+                        }
+                    ],
+                    "filtered_resolution": true,
+                    "args": {
+                        "item_name": "Spring Platforms",
+                        "count": 1
+                    }
                 },
                 "pos": [
                     309.999969482422,
@@ -38756,6 +38790,25 @@
             {
                 "name": "SwampCoastArmadilloWallRight -> SwampNearCoastArmadilloWall",
                 "connects": "SwampNearCoastArmadilloWall",
+                "access_rule": {
+                    "rule": "Has",
+                    "options": [
+                        {
+                            "option": "worlds.monomoon.options.ShuffleAbilities",
+                            "value": 1,
+                            "operator": "eq"
+                        }
+                    ],
+                    "filtered_resolution": true,
+                    "args": {
+                        "item_name": "Ability: Self Infusion",
+                        "count": 1
+                    }
+                }
+            },
+            {
+                "name": "SwampCoastArmadilloWallRight -> SwampNearCoastFeather",
+                "connects": "SwampNearCoastFeather",
                 "access_rule": {
                     "rule": "True_",
                     "options": [],
@@ -38839,8 +38892,8 @@
     "SwampFireGravOrb": {
         "connections": [
             {
-                "name": "SwampFireGravOrb -> SwampNearCoastArmadilloWall",
-                "connects": "SwampNearCoastArmadilloWall",
+                "name": "SwampFireGravOrb -> SwampFireGravOrbAccess",
+                "connects": "SwampFireGravOrbAccess",
                 "access_rule": {
                     "rule": "Has",
                     "options": [],
