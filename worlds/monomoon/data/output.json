@@ -1268,66 +1268,44 @@
                 "connects": "ForestVaseAcorn",
                 "access_rule": {
                     "rule": "Or",
-                    "options": [],
-                    "filtered_resolution": false,
+                    "options": [
+                        {
+                            "option": "worlds.monomoon.options.ShuffleAbilities",
+                            "value": 1,
+                            "operator": "eq"
+                        }
+                    ],
+                    "filtered_resolution": true,
                     "children": [
                         {
                             "rule": "Has",
                             "options": [
                                 {
-                                    "option": "worlds.monomoon.options.ShuffleAbilities",
+                                    "option": "worlds.monomoon.options.ProgressiveRoll",
                                     "value": 1,
                                     "operator": "eq"
                                 }
                             ],
-                            "filtered_resolution": true,
+                            "filtered_resolution": false,
                             "args": {
-                                "item_name": "Ability: Roll",
+                                "item_name": "Ability: Progressive Roll",
                                 "count": 1
                             }
                         },
                         {
-                            "rule": "Or",
+                            "rule": "Has",
                             "options": [
                                 {
-                                    "option": "worlds.monomoon.options.ShuffleAbilities",
-                                    "value": 1,
+                                    "option": "worlds.monomoon.options.ProgressiveRoll",
+                                    "value": 0,
                                     "operator": "eq"
                                 }
                             ],
-                            "filtered_resolution": true,
-                            "children": [
-                                {
-                                    "rule": "Has",
-                                    "options": [
-                                        {
-                                            "option": "worlds.monomoon.options.ProgressiveRoll",
-                                            "value": 1,
-                                            "operator": "eq"
-                                        }
-                                    ],
-                                    "filtered_resolution": false,
-                                    "args": {
-                                        "item_name": "Ability: Progressive Roll",
-                                        "count": 1
-                                    }
-                                },
-                                {
-                                    "rule": "Has",
-                                    "options": [
-                                        {
-                                            "option": "worlds.monomoon.options.ProgressiveRoll",
-                                            "value": 0,
-                                            "operator": "eq"
-                                        }
-                                    ],
-                                    "filtered_resolution": false,
-                                    "args": {
-                                        "item_name": "Ability: Roll",
-                                        "count": 1
-                                    }
-                                }
-                            ]
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "Ability: Roll",
+                                "count": 1
+                            }
                         }
                     ]
                 }
@@ -1945,41 +1923,19 @@
                 "name": "GladeWestAboveBirdBench -> GladeWestBirdBench",
                 "connects": "GladeWestBirdBench",
                 "access_rule": {
-                    "rule": "And",
-                    "options": [],
-                    "filtered_resolution": false,
-                    "children": [
+                    "rule": "Has",
+                    "options": [
                         {
-                            "rule": "Has",
-                            "options": [
-                                {
-                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                    "value": 1,
-                                    "operator": "eq"
-                                }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Pulleys",
-                                "count": 1
-                            }
-                        },
-                        {
-                            "rule": "Has",
-                            "options": [
-                                {
-                                    "option": "worlds.monomoon.options.ShuffleAbilities",
-                                    "value": 1,
-                                    "operator": "eq"
-                                }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Ability: Extended Bounds",
-                                "count": 1
-                            }
+                            "option": "worlds.monomoon.options.ShuffleMechanisms",
+                            "value": 1,
+                            "operator": "eq"
                         }
-                    ]
+                    ],
+                    "filtered_resolution": true,
+                    "args": {
+                        "item_name": "Pulleys",
+                        "count": 1
+                    }
                 }
             },
             {
@@ -15253,8 +15209,8 @@
                 }
             },
             {
-                "name": "CoastAboveBubbleLake -> SwampCoastArmadilloWall",
-                "connects": "SwampCoastArmadilloWall",
+                "name": "CoastAboveBubbleLake -> SwampCoastArmadilloWallLeft",
+                "connects": "SwampCoastArmadilloWallLeft",
                 "access_rule": {
                     "rule": "And",
                     "options": [],
@@ -21969,35 +21925,13 @@
                 "name": "TundraUpperJunction -> TundraEntry",
                 "connects": "TundraEntry",
                 "access_rule": {
-                    "rule": "And",
+                    "rule": "Has",
                     "options": [],
                     "filtered_resolution": false,
-                    "children": [
-                        {
-                            "rule": "Has",
-                            "options": [
-                                {
-                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                    "value": 1,
-                                    "operator": "eq"
-                                }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Pulleys",
-                                "count": 1
-                            }
-                        },
-                        {
-                            "rule": "Has",
-                            "options": [],
-                            "filtered_resolution": false,
-                            "args": {
-                                "item_name": "TundraLeftIceWall",
-                                "count": 1
-                            }
-                        }
-                    ]
+                    "args": {
+                        "item_name": "TundraLeftIceWall",
+                        "count": 1
+                    }
                 }
             },
             {
@@ -22574,13 +22508,9 @@
                 "name": "TundraEntry -> TundraShortcutJunction",
                 "connects": "TundraShortcutJunction",
                 "access_rule": {
-                    "rule": "Has",
+                    "rule": "True_",
                     "options": [],
-                    "filtered_resolution": false,
-                    "args": {
-                        "item_name": "TundraRightIceWall",
-                        "count": 1
-                    }
+                    "filtered_resolution": false
                 }
             },
             {
@@ -22785,35 +22715,13 @@
                 "name": "TundraEntry -> TundraUpperJunction",
                 "connects": "TundraUpperJunction",
                 "access_rule": {
-                    "rule": "And",
+                    "rule": "Has",
                     "options": [],
                     "filtered_resolution": false,
-                    "children": [
-                        {
-                            "rule": "Has",
-                            "options": [
-                                {
-                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                    "value": 1,
-                                    "operator": "eq"
-                                }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Pulleys",
-                                "count": 1
-                            }
-                        },
-                        {
-                            "rule": "Has",
-                            "options": [],
-                            "filtered_resolution": false,
-                            "args": {
-                                "item_name": "TundraLeftIceWall",
-                                "count": 1
-                            }
-                        }
-                    ]
+                    "args": {
+                        "item_name": "TundraLeftIceWall",
+                        "count": 1
+                    }
                 }
             }
         ],
@@ -23319,13 +23227,9 @@
                 "name": "TundraShortcutJunction -> TundraEntry",
                 "connects": "TundraEntry",
                 "access_rule": {
-                    "rule": "Has",
+                    "rule": "True_",
                     "options": [],
-                    "filtered_resolution": false,
-                    "args": {
-                        "item_name": "TundraRightIceWall",
-                        "count": 1
-                    }
+                    "filtered_resolution": false
                 }
             }
         ],
@@ -28853,72 +28757,19 @@
                 "name": "SwampBottomRightLake -> SwampBottomLake",
                 "connects": "SwampBottomLake",
                 "access_rule": {
-                    "rule": "Or",
-                    "options": [],
-                    "filtered_resolution": false,
-                    "children": [
+                    "rule": "Has",
+                    "options": [
                         {
-                            "rule": "And",
-                            "options": [],
-                            "filtered_resolution": false,
-                            "children": [
-                                {
-                                    "rule": "Has",
-                                    "options": [
-                                        {
-                                            "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                            "value": 1,
-                                            "operator": "eq"
-                                        }
-                                    ],
-                                    "filtered_resolution": true,
-                                    "args": {
-                                        "item_name": "Spring Platforms",
-                                        "count": 1
-                                    }
-                                },
-                                {
-                                    "rule": "Has",
-                                    "options": [],
-                                    "filtered_resolution": false,
-                                    "args": {
-                                        "item_name": "SwampBelowElevatorButton",
-                                        "count": 1
-                                    }
-                                },
-                                {
-                                    "rule": "Has",
-                                    "options": [
-                                        {
-                                            "option": "worlds.monomoon.options.ShuffleAbilities",
-                                            "value": 1,
-                                            "operator": "eq"
-                                        }
-                                    ],
-                                    "filtered_resolution": true,
-                                    "args": {
-                                        "item_name": "Ability: Extended Bounds",
-                                        "count": 1
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "rule": "Has",
-                            "options": [
-                                {
-                                    "option": "worlds.monomoon.options.ShuffleAbilities",
-                                    "value": 1,
-                                    "operator": "eq"
-                                }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Ability: Self Infusion",
-                                "count": 1
-                            }
+                            "option": "worlds.monomoon.options.ShuffleAbilities",
+                            "value": 1,
+                            "operator": "eq"
                         }
-                    ]
+                    ],
+                    "filtered_resolution": true,
+                    "args": {
+                        "item_name": "Ability: Self Infusion",
+                        "count": 1
+                    }
                 }
             }
         ],
@@ -30927,21 +30778,6 @@
                                             "options": [],
                                             "filtered_resolution": false,
                                             "children": [
-                                                {
-                                                    "rule": "Has",
-                                                    "options": [
-                                                        {
-                                                            "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                                            "value": 1,
-                                                            "operator": "eq"
-                                                        }
-                                                    ],
-                                                    "filtered_resolution": true,
-                                                    "args": {
-                                                        "item_name": "Crystal Tiles",
-                                                        "count": 1
-                                                    }
-                                                },
                                                 {
                                                     "rule": "Has",
                                                     "options": [
@@ -34011,19 +33847,6 @@
                         "count": 1
                     }
                 }
-            },
-            {
-                "name": "CitySouthDistrictElevator -> CityEastDistrict",
-                "connects": "CityEastDistrict",
-                "access_rule": {
-                    "rule": "Has",
-                    "options": [],
-                    "filtered_resolution": false,
-                    "args": {
-                        "item_name": "CityUndergroundDropEntranceButton",
-                        "count": 1
-                    }
-                }
             }
         ],
         "locations": [],
@@ -34860,19 +34683,6 @@
                     "options": [],
                     "filtered_resolution": false
                 }
-            },
-            {
-                "name": "CityEastDistrict -> CitySouthDistrictElevator",
-                "connects": "CitySouthDistrictElevator",
-                "access_rule": {
-                    "rule": "Has",
-                    "options": [],
-                    "filtered_resolution": false,
-                    "args": {
-                        "item_name": "CityUndergroundDropEntranceButton",
-                        "count": 1
-                    }
-                }
             }
         ],
         "locations": [
@@ -34963,21 +34773,6 @@
                                             "options": [],
                                             "filtered_resolution": false,
                                             "children": [
-                                                {
-                                                    "rule": "Has",
-                                                    "options": [
-                                                        {
-                                                            "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                                            "value": 1,
-                                                            "operator": "eq"
-                                                        }
-                                                    ],
-                                                    "filtered_resolution": true,
-                                                    "args": {
-                                                        "item_name": "Crystal Tiles",
-                                                        "count": 1
-                                                    }
-                                                },
                                                 {
                                                     "rule": "Has",
                                                     "options": [
@@ -38191,13 +37986,29 @@
                             }
                         },
                         {
-                            "rule": "Has",
+                            "rule": "Or",
                             "options": [],
                             "filtered_resolution": false,
-                            "args": {
-                                "item_name": "SwampCoastArmadilloWallBroken",
-                                "count": 1
-                            }
+                            "children": [
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "SwampCoastArmadilloWallBrokenFromLeft",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "SwampCoastArmadilloWallBrokenFromRight",
+                                        "count": 1
+                                    }
+                                }
+                            ]
                         },
                         {
                             "rule": "Has",
@@ -38607,16 +38418,12 @@
     "SwampNearCoastArmadilloWall": {
         "connections": [
             {
-                "name": "SwampNearCoastArmadilloWall -> SwampCoastArmadilloWall",
-                "connects": "SwampCoastArmadilloWall",
+                "name": "SwampNearCoastArmadilloWall -> SwampCoastArmadilloWallRight",
+                "connects": "SwampCoastArmadilloWallRight",
                 "access_rule": {
-                    "rule": "Has",
+                    "rule": "True_",
                     "options": [],
-                    "filtered_resolution": false,
-                    "args": {
-                        "item_name": "SwampCoastArmadilloWallBroken",
-                        "count": 1
-                    }
+                    "filtered_resolution": false
                 }
             },
             {
@@ -38774,15 +38581,6 @@
     "SwampNearCoastFeather": {
         "connections": [
             {
-                "name": "SwampNearCoastFeather -> SwampLongPlatformStart",
-                "connects": "SwampLongPlatformStart",
-                "access_rule": {
-                    "rule": "True_",
-                    "options": [],
-                    "filtered_resolution": false
-                }
-            },
-            {
                 "name": "SwampNearCoastFeather -> SwampNearCoastArmadilloWall",
                 "connects": "SwampNearCoastArmadilloWall",
                 "access_rule": {
@@ -38852,43 +38650,30 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    291.0,
-                    614.0
+                    309.999969482422,
+                    619.0
                 ]
             }
         ],
         "events": [],
         "spawnpoint": null
     },
-    "SwampCoastArmadilloWall": {
+    "SwampCoastArmadilloWallLeft": {
         "connections": [
             {
-                "name": "SwampCoastArmadilloWall -> CoastAboveBubbleLake",
+                "name": "SwampCoastArmadilloWallLeft -> CoastAboveBubbleLake",
                 "connects": "CoastAboveBubbleLake",
                 "access_rule": {
                     "rule": "True_",
                     "options": [],
                     "filtered_resolution": false
                 }
-            },
-            {
-                "name": "SwampCoastArmadilloWall -> SwampNearCoastArmadilloWall",
-                "connects": "SwampNearCoastArmadilloWall",
-                "access_rule": {
-                    "rule": "Has",
-                    "options": [],
-                    "filtered_resolution": false,
-                    "args": {
-                        "item_name": "SwampCoastArmadilloWallBroken",
-                        "count": 1
-                    }
-                }
             }
         ],
         "locations": [],
         "events": [
             {
-                "name": "SwampCoastArmadilloWallBroken",
+                "name": "SwampCoastArmadilloWallBrokenFromLeft",
                 "access_rule": {
                     "rule": "Has",
                     "options": [
@@ -38903,6 +38688,120 @@
                         "item_name": "Armadillos",
                         "count": 1
                     }
+                }
+            }
+        ],
+        "spawnpoint": null
+    },
+    "SwampCoastArmadilloWallRight": {
+        "connections": [
+            {
+                "name": "SwampCoastArmadilloWallRight -> CoastAboveBubbleLake",
+                "connects": "CoastAboveBubbleLake",
+                "access_rule": {
+                    "rule": "Or",
+                    "options": [],
+                    "filtered_resolution": false,
+                    "children": [
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "SwampCoastArmadilloWallBrokenFromLeft",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "SwampCoastArmadilloWallBrokenFromRight",
+                                "count": 1
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "SwampCoastArmadilloWallRight -> SwampNearCoastArmadilloWall",
+                "connects": "SwampNearCoastArmadilloWall",
+                "access_rule": {
+                    "rule": "True_",
+                    "options": [],
+                    "filtered_resolution": false
+                }
+            }
+        ],
+        "locations": [],
+        "events": [
+            {
+                "name": "SwampCoastArmadilloWallBrokenFromRight",
+                "access_rule": {
+                    "rule": "Or",
+                    "options": [],
+                    "filtered_resolution": false,
+                    "children": [
+                        {
+                            "rule": "Has",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleCreatures",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "args": {
+                                "item_name": "Armadillos",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Or",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleAbilities",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "children": [
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ProgressiveRoll",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Ability: Progressive Roll",
+                                        "count": 3
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ProgressiveRoll",
+                                            "value": 0,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Ability: Roll",
+                                        "count": 1
+                                    }
+                                }
+                            ]
+                        }
+                    ]
                 }
             }
         ],
