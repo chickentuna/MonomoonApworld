@@ -88,11 +88,18 @@ class TrapWeights(OptionCounter):
     min = 0
     default = {trap_name: 1 for trap_name in TRAP_NAMES}
 
-class RandomStartLocation(Toggle):
-    """ Spawn somewhere random with the Book already in inventory.
+class RandomStartLocation(Choice):
+    """ Spawn somewhere random when you leave the start limbo.
     Use "Warp to Start" menu item if you get stuck somewhere.
+    - **False:** start at the vanilla location.
+    - **True:** start at a random location, excluding the vanilla one.
+    - **Include Vanilla:** start at a random location, including the vanilla one.
     """
     display_name = "Random Start Location"
+    option_false = 0
+    option_true = 1
+    option_include_vanilla = 2
+    default = 0
 
 class StartRegion(FreeText):
     """Force the start location to the given region. FOR TESTING PURPOSES ONLY."""

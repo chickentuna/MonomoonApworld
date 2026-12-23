@@ -8,7 +8,7 @@ from typing import Any
 from .constants import GAME_NAME, pickups_csv, logic_json, Goal
 from .items import CREATURES, FILLER_NAME, MECHANISMS, PROGRESSIVE_COUNT, TRAP_NAMES, MonomoonItem, classification, item_name_to_id, item_name_groups, ABILITIES
 from .locations import MonomoonLocation, location_name_to_id, checkpoints
-from .options import MonomoonOptions
+from .options import MonomoonOptions, RandomStartLocation
 from rule_builder.rules import Has, HasAll
 import logging
 
@@ -70,6 +70,8 @@ class MonomoonWorld(World):
         logic = logic_json
         regions_with_spawnpoint = []
         for region_name in logic:
+            if self.options.random_start_location != RandomStartLocation.option_include_vanilla and region_name == self.origin_region_name:
+                continue
             spawnpoint_obj = logic[region_name].get('spawnpoint')
             if not spawnpoint_obj:
                 continue
