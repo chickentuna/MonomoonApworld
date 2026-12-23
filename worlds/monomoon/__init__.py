@@ -91,6 +91,7 @@ class MonomoonWorld(World):
             "start_with_map",
             "progressive_roll",
             "randomize_puzzles",
+            "randomize_player_palette",
             "disguise_traps"
         )
 

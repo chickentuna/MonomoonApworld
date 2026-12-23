@@ -74,6 +74,10 @@ class RandomizePuzzles(DefaultOnToggle):
     TODO: Engineer's tower, wand trial, melodies"""
     display_name = "Randomize puzzle solutions"
 
+class RandomizePlayerPalette(Toggle):
+    """ Gives your hair and coat a random colour. """
+    display_name = "Randomize player palette"
+
 class TrapWeights(OptionCounter):
     """Specify the distribution of traps that should be placed into the pool.
 
@@ -116,6 +120,7 @@ class MonomoonOptions(PerGameCommonOptions):
     trap_weights: TrapWeights
     disguise_traps: DisguiseTraps
     randomize_puzzles: RandomizePuzzles
+    randomize_player_palette: RandomizePlayerPalette
     start_region: StartRegion
     split_crystal_tiles: SplitCrystalTiles
     shuffle_mechanisms: ShuffleMechanisms
