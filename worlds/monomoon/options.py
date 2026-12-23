@@ -77,6 +77,7 @@ class RandomizePuzzles(DefaultOnToggle):
 class RandomizePlayerPalette(Toggle):
     """ Gives your hair, clothes and shoes a random colour. """
     display_name = "Randomize player palette"
+    visibility = Visibility.none
 
 class TrapWeights(OptionCounter):
     """Specify the distribution of traps that should be placed into the pool.
