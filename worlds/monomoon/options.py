@@ -75,7 +75,7 @@ class RandomizePuzzles(DefaultOnToggle):
     display_name = "Randomize puzzle solutions"
 
 class RandomizePlayerPalette(Toggle):
-    """ Gives your hair and coat a random colour. """
+    """ Gives your hair, clothes and shoes a random colour. """
     display_name = "Randomize player palette"
 
 class TrapWeights(OptionCounter):
