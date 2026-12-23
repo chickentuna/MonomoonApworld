@@ -15242,6 +15242,35 @@
                         }
                     ]
                 }
+            },
+            {
+                "name": "CoastAboveBubbleLake -> SwampCoastArmadilloWallRight",
+                "connects": "SwampCoastArmadilloWallRight",
+                "access_rule": {
+                    "rule": "Or",
+                    "options": [],
+                    "filtered_resolution": false,
+                    "children": [
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "SwampCoastArmadilloWallBrokenFromLeft",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "SwampCoastArmadilloWallBrokenFromRight",
+                                "count": 1
+                            }
+                        }
+                    ]
+                }
             }
         ],
         "locations": [
