@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from Options import FreeText, OptionCounter, OptionSet, PerGameCommonOptions, DefaultOnToggle, Choice, Range, Toggle, Visibility
+from Options import FreeText, OptionCounter, OptionSet, PerGameCommonOptions, DefaultOnToggle, Choice, Range, StartInventoryPool, Toggle, Visibility
 from .items import TRAP_NAMES
 from .constants import Goal
 
@@ -132,3 +132,4 @@ class MonomoonOptions(PerGameCommonOptions):
     split_crystal_tiles: SplitCrystalTiles
     shuffle_mechanisms: ShuffleMechanisms
     shuffle_creatures: ShuffleCreatures
+    start_inventory_from_pool: StartInventoryPool
