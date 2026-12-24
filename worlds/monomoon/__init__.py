@@ -11,14 +11,16 @@ from .locations import MonomoonLocation, location_name_to_id, checkpoints
 from .options import MonomoonOptions, RandomStartLocation
 from rule_builder.rules import Has, HasAll
 import logging
-
+import os
+import Utils 
 USE_JSON_LOGIC = True
 
 logger = logging.getLogger("Monomoon")
-handler = logging.FileHandler("monomoon_logic.log", mode="w", encoding="utf-8")
+log_file = os.path.join(Utils.user_path("logs"), f"monomoon_logic.log")
+handler = logging.FileHandler(log_file, mode="w", encoding="utf-8")
 handler.setFormatter(logging.Formatter("[%(name)s at %(asctime)s]: %(message)s"))
 logger.addHandler(handler)
-logger.setLevel(logging.DEBUG)
+logger.setLevel(logging.WARN)
 
 class MonomoonWeb(WebWorld):
     tutorials = [Tutorial(
@@ -169,8 +171,7 @@ class MonomoonWorld(World):
                     logger.error("Location name unknown: " + loc["name"])
                     continue
                 
-                # TODO: don't rely on checkpoints.csv
-                if loc["name"] in checkpoints and not self.options.checkpoint_sanity:
+                if loc["id"] // 1000 == 10 and not self.options.checkpoint_sanity:
                     logger.debug("Ignoring checkpoint: " + loc["name"])
                     continue
 
@@ -198,7 +199,7 @@ class MonomoonWorld(World):
                 
                 connects_to = conn["connects"]
                 if connects_to not in regions:
-                    logger.debug("Cannot make connection to: " + connects_to)
+                    logger.warning("Cannot make connection to: " + connects_to)
                     continue
 
                 self.create_entrance(
