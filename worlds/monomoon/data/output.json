@@ -289,35 +289,13 @@
                 "name": "GladeCastleEntrance -> LabMoonshardMap",
                 "connects": "LabMoonshardMap",
                 "access_rule": {
-                    "rule": "And",
+                    "rule": "Has",
                     "options": [],
                     "filtered_resolution": false,
-                    "children": [
-                        {
-                            "rule": "Has",
-                            "options": [],
-                            "filtered_resolution": false,
-                            "args": {
-                                "item_name": "LabGladeDoorSwitch",
-                                "count": 1
-                            }
-                        },
-                        {
-                            "rule": "Has",
-                            "options": [
-                                {
-                                    "option": "worlds.monomoon.options.ShuffleAbilities",
-                                    "value": 1,
-                                    "operator": "eq"
-                                }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Ability: Extended Bounds",
-                                "count": 1
-                            }
-                        }
-                    ]
+                    "args": {
+                        "item_name": "LabGladeDoorSwitch",
+                        "count": 1
+                    }
                 }
             }
         ],
@@ -722,19 +700,35 @@
                             }
                         },
                         {
-                            "rule": "Has",
-                            "options": [
+                            "rule": "And",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "children": [
                                 {
-                                    "option": "worlds.monomoon.options.ShuffleAbilities",
-                                    "value": 1,
-                                    "operator": "eq"
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ShuffleAbilities",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": true,
+                                    "args": {
+                                        "item_name": "Ability: Frame Locking",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Map",
+                                        "count": 1
+                                    }
                                 }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Ability: Frame Locking",
-                                "count": 1
-                            }
+                            ]
                         },
                         {
                             "rule": "And",
@@ -1647,19 +1641,35 @@
                 "name": "GladeWestBelowBenchAlcove -> GladeWestBelowRailing",
                 "connects": "GladeWestBelowRailing",
                 "access_rule": {
-                    "rule": "Has",
-                    "options": [
+                    "rule": "And",
+                    "options": [],
+                    "filtered_resolution": false,
+                    "children": [
                         {
-                            "option": "worlds.monomoon.options.ShuffleAbilities",
-                            "value": 1,
-                            "operator": "eq"
+                            "rule": "Has",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleAbilities",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "args": {
+                                "item_name": "Ability: Frame Locking",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "Map",
+                                "count": 1
+                            }
                         }
-                    ],
-                    "filtered_resolution": true,
-                    "args": {
-                        "item_name": "Ability: Frame Locking",
-                        "count": 1
-                    }
+                    ]
                 }
             }
         ],
@@ -3445,19 +3455,35 @@
                     "filtered_resolution": false,
                     "children": [
                         {
-                            "rule": "Has",
-                            "options": [
+                            "rule": "And",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "children": [
                                 {
-                                    "option": "worlds.monomoon.options.ShuffleAbilities",
-                                    "value": 1,
-                                    "operator": "eq"
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ShuffleAbilities",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": true,
+                                    "args": {
+                                        "item_name": "Ability: Frame Locking",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Map",
+                                        "count": 1
+                                    }
                                 }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Ability: Frame Locking",
-                                "count": 1
-                            }
+                            ]
                         },
                         {
                             "rule": "Has",
@@ -3515,19 +3541,35 @@
                             "filtered_resolution": false,
                             "children": [
                                 {
-                                    "rule": "Has",
-                                    "options": [
+                                    "rule": "And",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "children": [
                                         {
-                                            "option": "worlds.monomoon.options.ShuffleAbilities",
-                                            "value": 1,
-                                            "operator": "eq"
+                                            "rule": "Has",
+                                            "options": [
+                                                {
+                                                    "option": "worlds.monomoon.options.ShuffleAbilities",
+                                                    "value": 1,
+                                                    "operator": "eq"
+                                                }
+                                            ],
+                                            "filtered_resolution": true,
+                                            "args": {
+                                                "item_name": "Ability: Frame Locking",
+                                                "count": 1
+                                            }
+                                        },
+                                        {
+                                            "rule": "Has",
+                                            "options": [],
+                                            "filtered_resolution": false,
+                                            "args": {
+                                                "item_name": "Map",
+                                                "count": 1
+                                            }
                                         }
-                                    ],
-                                    "filtered_resolution": true,
-                                    "args": {
-                                        "item_name": "Ability: Frame Locking",
-                                        "count": 1
-                                    }
+                                    ]
                                 },
                                 {
                                     "rule": "Has",
@@ -3739,19 +3781,35 @@
                     "filtered_resolution": false,
                     "children": [
                         {
-                            "rule": "Has",
-                            "options": [
+                            "rule": "And",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "children": [
                                 {
-                                    "option": "worlds.monomoon.options.ShuffleAbilities",
-                                    "value": 1,
-                                    "operator": "eq"
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ShuffleAbilities",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": true,
+                                    "args": {
+                                        "item_name": "Ability: Frame Locking",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Map",
+                                        "count": 1
+                                    }
                                 }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Ability: Frame Locking",
-                                "count": 1
-                            }
+                            ]
                         },
                         {
                             "rule": "Has",
@@ -3811,6 +3869,15 @@
                             "filtered_resolution": true,
                             "args": {
                                 "item_name": "Ability: Frame Locking",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "Map",
                                 "count": 1
                             }
                         },
@@ -3947,19 +4014,35 @@
                             ]
                         },
                         {
-                            "rule": "Has",
-                            "options": [
+                            "rule": "And",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "children": [
                                 {
-                                    "option": "worlds.monomoon.options.ShuffleAbilities",
-                                    "value": 1,
-                                    "operator": "eq"
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ShuffleAbilities",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": true,
+                                    "args": {
+                                        "item_name": "Ability: Frame Locking",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Map",
+                                        "count": 1
+                                    }
                                 }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Ability: Frame Locking",
-                                "count": 1
-                            }
+                            ]
                         },
                         {
                             "rule": "Has",
@@ -4037,6 +4120,15 @@
                                     "filtered_resolution": true,
                                     "args": {
                                         "item_name": "Ability: Frame Locking",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Map",
                                         "count": 1
                                     }
                                 },
@@ -5461,19 +5553,35 @@
                                     }
                                 },
                                 {
-                                    "rule": "Has",
-                                    "options": [
+                                    "rule": "And",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "children": [
                                         {
-                                            "option": "worlds.monomoon.options.ShuffleAbilities",
-                                            "value": 1,
-                                            "operator": "eq"
+                                            "rule": "Has",
+                                            "options": [
+                                                {
+                                                    "option": "worlds.monomoon.options.ShuffleAbilities",
+                                                    "value": 1,
+                                                    "operator": "eq"
+                                                }
+                                            ],
+                                            "filtered_resolution": true,
+                                            "args": {
+                                                "item_name": "Ability: Frame Locking",
+                                                "count": 1
+                                            }
+                                        },
+                                        {
+                                            "rule": "Has",
+                                            "options": [],
+                                            "filtered_resolution": false,
+                                            "args": {
+                                                "item_name": "Map",
+                                                "count": 1
+                                            }
                                         }
-                                    ],
-                                    "filtered_resolution": true,
-                                    "args": {
-                                        "item_name": "Ability: Frame Locking",
-                                        "count": 1
-                                    }
+                                    ]
                                 }
                             ]
                         },
@@ -5754,19 +5862,35 @@
                                     }
                                 },
                                 {
-                                    "rule": "Has",
-                                    "options": [
+                                    "rule": "And",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "children": [
                                         {
-                                            "option": "worlds.monomoon.options.ShuffleAbilities",
-                                            "value": 1,
-                                            "operator": "eq"
+                                            "rule": "Has",
+                                            "options": [
+                                                {
+                                                    "option": "worlds.monomoon.options.ShuffleAbilities",
+                                                    "value": 1,
+                                                    "operator": "eq"
+                                                }
+                                            ],
+                                            "filtered_resolution": true,
+                                            "args": {
+                                                "item_name": "Ability: Frame Locking",
+                                                "count": 1
+                                            }
+                                        },
+                                        {
+                                            "rule": "Has",
+                                            "options": [],
+                                            "filtered_resolution": false,
+                                            "args": {
+                                                "item_name": "Map",
+                                                "count": 1
+                                            }
                                         }
-                                    ],
-                                    "filtered_resolution": true,
-                                    "args": {
-                                        "item_name": "Ability: Frame Locking",
-                                        "count": 1
-                                    }
+                                    ]
                                 }
                             ]
                         },
@@ -6237,19 +6361,35 @@
                 "name": "CastleSpireSternumLeft -> CastleSpireSternumRight",
                 "connects": "CastleSpireSternumRight",
                 "access_rule": {
-                    "rule": "Has",
-                    "options": [
+                    "rule": "And",
+                    "options": [],
+                    "filtered_resolution": false,
+                    "children": [
                         {
-                            "option": "worlds.monomoon.options.ShuffleAbilities",
-                            "value": 1,
-                            "operator": "eq"
+                            "rule": "Has",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleAbilities",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "args": {
+                                "item_name": "Ability: Frame Locking",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "Map",
+                                "count": 1
+                            }
                         }
-                    ],
-                    "filtered_resolution": true,
-                    "args": {
-                        "item_name": "Ability: Frame Locking",
-                        "count": 1
-                    }
+                    ]
                 }
             }
         ],
@@ -6433,19 +6573,35 @@
                 "name": "CastleSpireSternumRight -> CastleSpireSternumLeft",
                 "connects": "CastleSpireSternumLeft",
                 "access_rule": {
-                    "rule": "Has",
-                    "options": [
+                    "rule": "And",
+                    "options": [],
+                    "filtered_resolution": false,
+                    "children": [
                         {
-                            "option": "worlds.monomoon.options.ShuffleAbilities",
-                            "value": 1,
-                            "operator": "eq"
+                            "rule": "Has",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleAbilities",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "args": {
+                                "item_name": "Ability: Frame Locking",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "Map",
+                                "count": 1
+                            }
                         }
-                    ],
-                    "filtered_resolution": true,
-                    "args": {
-                        "item_name": "Ability: Frame Locking",
-                        "count": 1
-                    }
+                    ]
                 }
             }
         ],
@@ -9954,7 +10110,7 @@
                         {
                             "rule": "Has",
                             "options": [],
-                            "filtered_resoltuion": false,
+                            "filtered_resolution": false,
                             "args": {
                                 "item_name": "Map",
                                 "count": 1
@@ -13453,9 +13609,18 @@
                         {
                             "rule": "Has",
                             "options": [],
-                            "filtered_resoltuion": false,
+                            "filtered_resolution": false,
                             "args": {
                                 "item_name": "Map Markers",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "Map",
                                 "count": 1
                             }
                         }
@@ -14849,19 +15014,35 @@
                             }
                         },
                         {
-                            "rule": "Has",
-                            "options": [
+                            "rule": "And",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "children": [
                                 {
-                                    "option": "worlds.monomoon.options.ShuffleAbilities",
-                                    "value": 1,
-                                    "operator": "eq"
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ShuffleAbilities",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": true,
+                                    "args": {
+                                        "item_name": "Ability: Frame Locking",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Map",
+                                        "count": 1
+                                    }
                                 }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Ability: Frame Locking",
-                                "count": 1
-                            }
+                            ]
                         },
                         {
                             "rule": "Has",
@@ -16936,35 +17117,13 @@
                 "name": "LabMoonshardMap -> GladeCastleEntrance",
                 "connects": "GladeCastleEntrance",
                 "access_rule": {
-                    "rule": "And",
+                    "rule": "Has",
                     "options": [],
                     "filtered_resolution": false,
-                    "children": [
-                        {
-                            "rule": "Has",
-                            "options": [],
-                            "filtered_resolution": false,
-                            "args": {
-                                "item_name": "LabGladeDoorSwitch",
-                                "count": 1
-                            }
-                        },
-                        {
-                            "rule": "Has",
-                            "options": [
-                                {
-                                    "option": "worlds.monomoon.options.ShuffleAbilities",
-                                    "value": 1,
-                                    "operator": "eq"
-                                }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Ability: Extended Bounds",
-                                "count": 1
-                            }
-                        }
-                    ]
+                    "args": {
+                        "item_name": "LabGladeDoorSwitch",
+                        "count": 1
+                    }
                 }
             },
             {
@@ -18481,7 +18640,7 @@
                                 {
                                     "rule": "Has",
                                     "options": [],
-                                    "filtered_resoltuion": false,
+                                    "filtered_resolution": false,
                                     "args": {
                                         "item_name": "Map",
                                         "count": 1
@@ -18714,7 +18873,7 @@
                                                 {
                                                     "rule": "Has",
                                                     "options": [],
-                                                    "filtered_resoltuion": false,
+                                                    "filtered_resolution": false,
                                                     "args": {
                                                         "item_name": "Map",
                                                         "count": 1
@@ -21838,7 +21997,7 @@
                         {
                             "rule": "Has",
                             "options": [],
-                            "filtered_resoltuion": false,
+                            "filtered_resolution": false,
                             "args": {
                                 "item_name": "Map",
                                 "count": 1
@@ -25701,19 +25860,35 @@
                     "filtered_resolution": false,
                     "children": [
                         {
-                            "rule": "Has",
-                            "options": [
+                            "rule": "And",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "children": [
                                 {
-                                    "option": "worlds.monomoon.options.ShuffleAbilities",
-                                    "value": 1,
-                                    "operator": "eq"
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ShuffleAbilities",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": true,
+                                    "args": {
+                                        "item_name": "Ability: Frame Locking",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Map",
+                                        "count": 1
+                                    }
                                 }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Ability: Frame Locking",
-                                "count": 1
-                            }
+                            ]
                         },
                         {
                             "rule": "Has",
@@ -25780,19 +25955,35 @@
                     "filtered_resolution": false,
                     "children": [
                         {
-                            "rule": "Has",
-                            "options": [
+                            "rule": "And",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "children": [
                                 {
-                                    "option": "worlds.monomoon.options.ShuffleAbilities",
-                                    "value": 1,
-                                    "operator": "eq"
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ShuffleAbilities",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": true,
+                                    "args": {
+                                        "item_name": "Ability: Frame Locking",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Map",
+                                        "count": 1
+                                    }
                                 }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Ability: Frame Locking",
-                                "count": 1
-                            }
+                            ]
                         },
                         {
                             "rule": "Has",
@@ -26047,6 +26238,15 @@
                             "filtered_resolution": true,
                             "args": {
                                 "item_name": "Ability: Frame Locking",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "Map",
                                 "count": 1
                             }
                         }
@@ -27316,19 +27516,35 @@
                             ]
                         },
                         {
-                            "rule": "Has",
-                            "options": [
+                            "rule": "And",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "children": [
                                 {
-                                    "option": "worlds.monomoon.options.ShuffleAbilities",
-                                    "value": 1,
-                                    "operator": "eq"
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ShuffleAbilities",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": true,
+                                    "args": {
+                                        "item_name": "Ability: Frame Locking",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Map",
+                                        "count": 1
+                                    }
                                 }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Ability: Frame Locking",
-                                "count": 1
-                            }
+                            ]
                         }
                     ]
                 }
@@ -27984,19 +28200,35 @@
                     "filtered_resolution": false,
                     "children": [
                         {
-                            "rule": "Has",
-                            "options": [
+                            "rule": "And",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "children": [
                                 {
-                                    "option": "worlds.monomoon.options.ShuffleAbilities",
-                                    "value": 1,
-                                    "operator": "eq"
+                                    "rule": "Has",
+                                    "options": [
+                                        {
+                                            "option": "worlds.monomoon.options.ShuffleAbilities",
+                                            "value": 1,
+                                            "operator": "eq"
+                                        }
+                                    ],
+                                    "filtered_resolution": true,
+                                    "args": {
+                                        "item_name": "Ability: Frame Locking",
+                                        "count": 1
+                                    }
+                                },
+                                {
+                                    "rule": "Has",
+                                    "options": [],
+                                    "filtered_resolution": false,
+                                    "args": {
+                                        "item_name": "Map",
+                                        "count": 1
+                                    }
                                 }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Ability: Frame Locking",
-                                "count": 1
-                            }
+                            ]
                         },
                         {
                             "rule": "Has",
@@ -28893,6 +29125,15 @@
                             "filtered_resolution": true,
                             "args": {
                                 "item_name": "Ability: Frame Locking",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "Map",
                                 "count": 1
                             }
                         }
@@ -36307,6 +36548,15 @@
                                 "item_name": "Ability: Frame Locking",
                                 "count": 1
                             }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "Map",
+                                "count": 1
+                            }
                         }
                     ]
                 }
@@ -37527,18 +37777,18 @@
                         {
                             "rule": "Has",
                             "options": [],
-                            "filtered_resoltuion": false,
+                            "filtered_resolution": false,
                             "args": {
-                                "item_name": "Map",
+                                "item_name": "Map Markers",
                                 "count": 1
                             }
                         },
                         {
                             "rule": "Has",
                             "options": [],
-                            "filtered_resoltuion": false,
+                            "filtered_resolution": false,
                             "args": {
-                                "item_name": "Map Markers",
+                                "item_name": "Map",
                                 "count": 1
                             }
                         },
@@ -37748,18 +37998,18 @@
                         {
                             "rule": "Has",
                             "options": [],
-                            "filtered_resoltuion": false,
+                            "filtered_resolution": false,
                             "args": {
-                                "item_name": "Map",
+                                "item_name": "Map Markers",
                                 "count": 1
                             }
                         },
                         {
                             "rule": "Has",
                             "options": [],
-                            "filtered_resoltuion": false,
+                            "filtered_resolution": false,
                             "args": {
-                                "item_name": "Map Markers",
+                                "item_name": "Map",
                                 "count": 1
                             }
                         }
