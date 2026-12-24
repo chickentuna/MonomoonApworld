@@ -10890,6 +10890,28 @@
                     "options": [],
                     "filtered_resolution": false
                 }
+            },
+            {
+                "name": "DenCentralLowPath -> CatacombsEntrance",
+                "connects": "CatacombsEntrance",
+                "access_rule": {
+                    "rule": "True_",
+                    "options": [],
+                    "filtered_resolution": false
+                }
+            },
+            {
+                "name": "DenCentralLowPath -> CatacombsDenShortcut",
+                "connects": "CatacombsDenShortcut",
+                "access_rule": {
+                    "rule": "Has",
+                    "options": [],
+                    "filtered_resolution": false,
+                    "args": {
+                        "item_name": "CatacombsDenShortcutButton",
+                        "count": 1
+                    }
+                }
             }
         ],
         "locations": [
@@ -11020,28 +11042,6 @@
                     "rule": "True_",
                     "options": [],
                     "filtered_resolution": false
-                }
-            },
-            {
-                "name": "DenCavernsEntrance -> CatacombsEntrance",
-                "connects": "CatacombsEntrance",
-                "access_rule": {
-                    "rule": "True_",
-                    "options": [],
-                    "filtered_resolution": false
-                }
-            },
-            {
-                "name": "DenCavernsEntrance -> CatacombsDenShortcut",
-                "connects": "CatacombsDenShortcut",
-                "access_rule": {
-                    "rule": "Has",
-                    "options": [],
-                    "filtered_resolution": false,
-                    "args": {
-                        "item_name": "CatacombsDenShortcutButton",
-                        "count": 1
-                    }
                 }
             }
         ],
@@ -18016,8 +18016,8 @@
     "CatacombsEntrance": {
         "connections": [
             {
-                "name": "CatacombsEntrance -> DenCavernsEntrance",
-                "connects": "DenCavernsEntrance",
+                "name": "CatacombsEntrance -> DenCentralLowPath",
+                "connects": "DenCentralLowPath",
                 "access_rule": {
                     "rule": "True_",
                     "options": [],
@@ -18206,8 +18206,8 @@
     "CatacombsDenShortcut": {
         "connections": [
             {
-                "name": "CatacombsDenShortcut -> DenCavernsEntrance",
-                "connects": "DenCavernsEntrance",
+                "name": "CatacombsDenShortcut -> DenCentralLowPath",
+                "connects": "DenCentralLowPath",
                 "access_rule": {
                     "rule": "Has",
                     "options": [],
