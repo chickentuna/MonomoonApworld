@@ -7,7 +7,7 @@ from typing import Any
 
 from .constants import GAME_NAME, pickups_csv, logic_json, Goal
 from .items import CREATURES, FILLER_NAME, MECHANISMS, PROGRESSIVE_COUNT, TRAP_NAMES, MonomoonItem, classification, item_name_to_id, item_name_groups, ABILITIES
-from .locations import MonomoonLocation, location_name_to_id, checkpoints
+from .locations import MonomoonLocation, location_name_to_id, CRYSTAL_LOCATIONS
 from .options import MonomoonOptions, RandomStartLocation
 from rule_builder.rules import Has, HasAll
 import logging
@@ -96,7 +96,9 @@ class MonomoonWorld(World):
             "progressive_roll",
             "randomize_puzzles",
             "randomize_player_palette",
-            "disguise_traps"
+            "disguise_traps",
+            "shuffle_mechanisms",
+            "shuffle_creatures",
         )
 
         extra: dict[str, Any] = {}
@@ -188,7 +190,14 @@ class MonomoonWorld(World):
                 if event['name'] == 'FullMoon' and Goal.FULL_MOON not in self.options.goals.value:
                     # When full moon isn't the goal, the relics become filler and it becomes an unreachable event so we don't include it.
                     continue
-
+                if event['name'] in CRYSTAL_LOCATIONS and self.options.shuffle_mechanisms:
+                    # The crystal events become locations when shuffle mechanism is on
+                    loc_id, loc_name = CRYSTAL_LOCATIONS[event['name']]
+                    location = MonomoonLocation(self.player, loc_name, loc_id, region)
+                    region.locations.append(location)
+                    self.set_rule(location, self.rule_from_dict_with_unknown_item_filter(event["access_rule"]))
+                    locations_in_json.add(loc_name)
+                    continue
                 loc = self.add_event(region, event['name'])
                 self.set_rule(loc, self.rule_from_dict_with_unknown_item_filter(event["access_rule"]))
                 events_in_json.add(event['name'])

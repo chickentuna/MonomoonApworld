@@ -4,6 +4,12 @@ from BaseClasses import Location
 
 from .constants import GAME_NAME, pickups_csv, checkpoints_csv
 
+CRYSTAL_LOCATIONS: Dict[str, Tuple[int,str]] = {
+    'GreenCrystalTiles': (8005, 'Green Crystal Generator'),
+    'BlueCrystalTiles': (8006, 'Blue Crystal Generator'),
+    'YellowCrystalTiles': (8007, 'Yellow Crystal Generator')
+}
+
 location_name_to_id: Dict[str, int] = {}
 checkpoints:  Dict[str, int] = {}
 pickup_locations:  Dict[str, int] = {}
