@@ -133,4 +133,6 @@ item_name_groups = {
     "Emblems": {name for name in item_name_to_id if not name.startswith('Page: ') and name.endswith('Emblem')},
     "Abilities": {name for name in item_name_to_id if name.startswith('Ability:')},
     "Traps": {name for name in item_name_to_id if name.startswith('Trap:')},
+    "Mechanisms": {name for name in item_name_to_id if name in MECHANISMS.values()},
+    "Creatures": {name for name in item_name_to_id if name in CREATURES.values()},
 }
