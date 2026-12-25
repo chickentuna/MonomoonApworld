@@ -28,9 +28,12 @@ class ShuffleAbilities(DefaultOnToggle):
     """
     display_name = "Shuffle movement abilities"
 
-class ShuffleMechanisms(Toggle):
-    """TODO"""
-    visibility = Visibility.none
+class ShuffleMechanisms(DefaultOnToggle):
+    """Adds traversal objects to the pool such as Pulleys, Bouncy Flowers, Repel Stones, Bubble Pumps, Submarine, Crystal Tiles, etc.
+    Acorns+Squirrels are two progressive items.
+    Activating the Green/Blue/Yellow Crystal generators become locations.
+    """
+    auto_display_name = True
 
 class ShuffleCreatures(Toggle):
     """TODO"""
@@ -110,9 +113,9 @@ class StartRegion(FreeText):
 
 class SplitCrystalTiles(DefaultOnToggle):
     """If on, shuffles three seperate items for the blue, green, and yellow crystal tiles.
-    If off, the Crystal Tiles item lets you cycle through all three."""
+    If off, the Crystal Tiles item lets you cycle through all three.
+    Has no effect if "Shuffle mechanisms" is off."""
     display_name = "Split Crystal Tile Items"
-    visibility = Visibility.none
 
 
 @dataclass

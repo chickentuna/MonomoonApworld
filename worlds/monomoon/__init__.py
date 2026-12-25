@@ -186,7 +186,9 @@ class MonomoonWorld(World):
 
             for event in data.get("events", []):
                 if event['name'] == 'FullMoon' and Goal.FULL_MOON not in self.options.goals.value:
+                    # When full moon isn't the goal, the relics become filler and it becomes an unreachable event so we don't include it.
                     continue
+
                 loc = self.add_event(region, event['name'])
                 self.set_rule(loc, self.rule_from_dict_with_unknown_item_filter(event["access_rule"]))
                 events_in_json.add(event['name'])
