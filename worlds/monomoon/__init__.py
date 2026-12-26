@@ -99,6 +99,7 @@ class MonomoonWorld(World):
             "disguise_traps",
             "shuffle_mechanisms",
             "shuffle_creatures",
+            "split_crystal_tiles",
         )
 
         extra: dict[str, Any] = {}
