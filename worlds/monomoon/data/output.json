@@ -1553,19 +1553,9 @@
                 "name": "GladeAboveStartButton -> START",
                 "connects": "START",
                 "access_rule": {
-                    "rule": "Has",
-                    "options": [
-                        {
-                            "option": "worlds.monomoon.options.ShuffleMechanisms",
-                            "value": 1,
-                            "operator": "eq"
-                        }
-                    ],
-                    "filtered_resolution": true,
-                    "args": {
-                        "item_name": "Pulleys",
-                        "count": 1
-                    }
+                    "rule": "True_",
+                    "options": [],
+                    "filtered_resolution": false
                 }
             }
         ],
@@ -6881,9 +6871,13 @@
                 "name": "Castle Golden Quill",
                 "id": 4001,
                 "access_rule": {
-                    "rule": "True_",
+                    "rule": "Has",
                     "options": [],
-                    "filtered_resolution": false
+                    "filtered_resoltuion": false,
+                    "args": {
+                        "item_name": "Lyre",
+                        "count": 1
+                    }
                 },
                 "pos": [
                     1861.0,
@@ -8974,41 +8968,9 @@
                 "name": "CliffsIntro3 -> CliffsIntro2",
                 "connects": "CliffsIntro2",
                 "access_rule": {
-                    "rule": "Or",
+                    "rule": "True_",
                     "options": [],
-                    "filtered_resolution": false,
-                    "children": [
-                        {
-                            "rule": "Has",
-                            "options": [
-                                {
-                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                    "value": 1,
-                                    "operator": "eq"
-                                }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Pulleys",
-                                "count": 1
-                            }
-                        },
-                        {
-                            "rule": "Has",
-                            "options": [
-                                {
-                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
-                                    "value": 1,
-                                    "operator": "eq"
-                                }
-                            ],
-                            "filtered_resolution": true,
-                            "args": {
-                                "item_name": "Directional Blocks",
-                                "count": 1
-                            }
-                        }
-                    ]
+                    "filtered_resolution": false
                 }
             },
             {
@@ -10296,7 +10258,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2472.00024414062,
+                    2472.00024414063,
                     370.000030517578
                 ]
             }
@@ -10537,7 +10499,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2725.00024414062,
+                    2725.00024414063,
                     435.0
                 ]
             }
@@ -17068,7 +17030,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2236.00024414062,
+                    2236.00024414063,
                     439.000030517578
                 ]
             }
@@ -18171,7 +18133,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2670.00024414062,
+                    2670.00024414063,
                     648.000061035156
                 ]
             }
@@ -18231,7 +18193,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2505.00024414062,
+                    2505.00024414063,
                     547.0
                 ]
             }
@@ -19096,7 +19058,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2348.00024414062,
+                    2348.00024414063,
                     557.000061035156
                 ]
             }
@@ -20006,7 +19968,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2612.00024414062,
+                    2612.00024414063,
                     684.000061035156
                 ]
             }
@@ -20454,7 +20416,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2240.00024414062,
+                    2240.00024414063,
                     739.000061035156
                 ]
             }
@@ -20655,7 +20617,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2736.00024414062,
+                    2736.00024414063,
                     773.000061035156
                 ]
             }
@@ -22224,6 +22186,41 @@
                 }
             },
             {
+                "name": "TundraDizzyRollEast -> CliffsIntro1",
+                "connects": "CliffsIntro1",
+                "access_rule": {
+                    "rule": "And",
+                    "options": [],
+                    "filtered_resolution": false,
+                    "children": [
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "TundraPillarWall",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "args": {
+                                "item_name": "Repel Stones",
+                                "count": 1
+                            }
+                        }
+                    ]
+                }
+            },
+            {
                 "name": "TundraDizzyRollEast -> TundraDizzyRollWest",
                 "connects": "TundraDizzyRollWest",
                 "access_rule": {
@@ -22686,6 +22683,41 @@
     "TundraEntry": {
         "connections": [
             {
+                "name": "TundraEntry -> TundraUpperJunction",
+                "connects": "TundraUpperJunction",
+                "access_rule": {
+                    "rule": "And",
+                    "options": [],
+                    "filtered_resolution": false,
+                    "children": [
+                        {
+                            "rule": "Has",
+                            "options": [],
+                            "filtered_resolution": false,
+                            "args": {
+                                "item_name": "TundraLeftIceWall",
+                                "count": 1
+                            }
+                        },
+                        {
+                            "rule": "Has",
+                            "options": [
+                                {
+                                    "option": "worlds.monomoon.options.ShuffleMechanisms",
+                                    "value": 1,
+                                    "operator": "eq"
+                                }
+                            ],
+                            "filtered_resolution": true,
+                            "args": {
+                                "item_name": "Low Gravity Wands",
+                                "count": 1
+                            }
+                        }
+                    ]
+                }
+            },
+            {
                 "name": "TundraEntry -> TundraShortcutJunction",
                 "connects": "TundraShortcutJunction",
                 "access_rule": {
@@ -22890,19 +22922,6 @@
                             ]
                         }
                     ]
-                }
-            },
-            {
-                "name": "TundraEntry -> TundraUpperJunction",
-                "connects": "TundraUpperJunction",
-                "access_rule": {
-                    "rule": "Has",
-                    "options": [],
-                    "filtered_resolution": false,
-                    "args": {
-                        "item_name": "TundraLeftIceWall",
-                        "count": 1
-                    }
                 }
             }
         ],
@@ -24312,19 +24331,9 @@
                 "name": "CavernsMoleBounce -> CavernsLowRailRoom",
                 "connects": "CavernsLowRailRoom",
                 "access_rule": {
-                    "rule": "Has",
-                    "options": [
-                        {
-                            "option": "worlds.monomoon.options.ShuffleMechanisms",
-                            "value": 1,
-                            "operator": "eq"
-                        }
-                    ],
-                    "filtered_resolution": true,
-                    "args": {
-                        "item_name": "Pulleys",
-                        "count": 1
-                    }
+                    "rule": "True_",
+                    "options": [],
+                    "filtered_resolution": false
                 }
             },
             {
@@ -24696,8 +24705,8 @@
     "CavernsHighRailRoom": {
         "connections": [
             {
-                "name": "CavernsHighRailRoom -> CavernsHighRailRoom",
-                "connects": "CavernsHighRailRoom",
+                "name": "CavernsHighRailRoom -> CavernsWormIntro",
+                "connects": "CavernsWormIntro",
                 "access_rule": {
                     "rule": "True_",
                     "options": [],
@@ -25013,7 +25022,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2462.00024414062,
+                    2462.00024414063,
                     1153.99963378906
                 ]
             }
@@ -25107,7 +25116,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2201.00024414062,
+                    2201.00024414063,
                     1156.99963378906
                 ]
             }
@@ -25390,7 +25399,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2108.00024414062,
+                    2108.00024414063,
                     1106.99975585938
                 ]
             },
@@ -25463,7 +25472,7 @@
                     ]
                 },
                 "pos": [
-                    1981.00024414062,
+                    1981.00024414063,
                     1104.99975585938
                 ]
             }
@@ -31812,7 +31821,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    3177.00024414062,
+                    3177.00024414063,
                     1004.00006103516
                 ]
             }
@@ -32329,7 +32338,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2630.00024414062,
+                    2630.00024414063,
                     979.000061035156
                 ]
             }
@@ -32733,7 +32742,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2821.00024414062,
+                    2821.00024414063,
                     805.000061035156
                 ]
             }
@@ -32900,7 +32909,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2660.00024414062,
+                    2660.00024414063,
                     822.0
                 ]
             },
@@ -33081,7 +33090,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2595.00024414062,
+                    2595.00024414063,
                     1104.0
                 ]
             }
@@ -34723,7 +34732,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    3045.00024414062,
+                    3045.00024414063,
                     1097.0
                 ]
             }
@@ -34958,7 +34967,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    3024.00024414062,
+                    3024.00024414063,
                     972.0
                 ]
             }
@@ -35978,7 +35987,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    2911.00024414062,
+                    2911.00024414063,
                     894.000061035156
                 ]
             }
@@ -36633,7 +36642,7 @@
                     ]
                 },
                 "pos": [
-                    3464.00024414062,
+                    3464.00024414063,
                     437.0
                 ]
             }
@@ -36855,7 +36864,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    3448.00024414062,
+                    3448.00024414063,
                     529.0
                 ]
             }
@@ -37746,7 +37755,7 @@
                     "filtered_resolution": false
                 },
                 "pos": [
-                    3103.00024414062,
+                    3103.00024414063,
                     780.0
                 ]
             }
