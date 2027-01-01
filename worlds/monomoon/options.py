@@ -30,13 +30,15 @@ class ShuffleAbilities(DefaultOnToggle):
 
 class ShuffleMechanisms(DefaultOnToggle):
     """Adds traversal objects to the pool such as Pulleys, Bouncy Flowers, Repel Stones, Bubble Pumps, Submarine, Crystal Tiles, etc.
-    Acorns+Squirrels are two progressive items.
     Activating the Green/Blue/Yellow Crystal generators become locations.
+    The Acorn item is replaced with a Progressive Acorns+Squirrels item if shuffle_creatures is also enabled.
     """
     auto_display_name = True
 
 class ShuffleCreatures(Toggle):
-    """TODO"""
+    """TODO
+    The Squirrels item is replaced with a Progressive Acorns+Squirrels item if shuffle_mechanisms is also enabled.
+    """
     visibility = Visibility.none
 
 class CheckpointSanity(DefaultOnToggle):

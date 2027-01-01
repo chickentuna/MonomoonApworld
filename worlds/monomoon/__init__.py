@@ -6,7 +6,7 @@ from worlds.AutoWorld import WebWorld, World
 from typing import Any
 
 from .constants import GAME_NAME, pickups_csv, logic_json, Goal
-from .items import CREATURES, FILLER_NAME, MECHANISMS, PROGRESSIVE_COUNT, TRAP_NAMES, MonomoonItem, classification, item_name_to_id, item_name_groups, ABILITIES
+from .items import PROGRESSIVE_ACORN_SQUIRREL, CREATURES, FILLER_NAME, MECHANISMS, PROGRESSIVE_COUNT, TRAP_NAMES, MonomoonItem, classification, item_name_to_id, item_name_groups, ABILITIES
 from .locations import MonomoonLocation, location_name_to_id, CRYSTAL_LOCATIONS
 from .options import MonomoonOptions, RandomStartLocation
 from rule_builder.rules import Has, HasAll
@@ -227,22 +227,22 @@ class MonomoonWorld(World):
     def create_items(self) -> None:
         for row in pickups_csv:
             _, name, _ = row
-            if name == "Map" and self.options.start_with_map.value:
+            if name == "Map" and self.options.start_with_map:
                 self.multiworld.push_precollected(self.create_item(name))
             else:
                 self.multiworld.itempool.append(self.create_item(name))
 
         custom_items = []
-        if self.options.shuffle_abilities.value:
+        if self.options.shuffle_abilities:
             custom_items += ABILITIES.values()
             if self.options.progressive_roll:
                 custom_items.remove("Ability: Roll")
             else:
                 custom_items.remove("Ability: Progressive Roll")
 
-        if self.options.shuffle_creatures.value:
+        if self.options.shuffle_creatures:
             custom_items += CREATURES.values()
-        if self.options.shuffle_mechanisms.value:
+        if self.options.shuffle_mechanisms:
             custom_items += MECHANISMS.values()
             if self.options.split_crystal_tiles:
                 custom_items.remove('Crystal Tiles')
@@ -250,7 +250,10 @@ class MonomoonWorld(World):
                 custom_items.remove('Blue Crystal Tiles')
                 custom_items.remove('Green Crystal Tiles')
                 custom_items.remove('Yellow Crystal Tiles')
-        
+        if self.options.shuffle_creatures and self.options.shuffle_mechanisms:
+            custom_items.remove('Acorns')
+            custom_items.remove('Squirrels')
+            custom_items.append(PROGRESSIVE_ACORN_SQUIRREL)
 
         for name in custom_items:
             amount = PROGRESSIVE_COUNT.get(name, 1)

@@ -3,7 +3,9 @@ from typing import Dict
 from BaseClasses import Item, ItemClassification
 from .constants import GAME_NAME, ORB_COLOURS, Goal, pickups_csv
 
-FILLER_NAME = "Moon Dust"
+FILLER_NAME:str = "Moon Dust"
+PROGRESSIVE_ACORN_SQUIRREL:str = 'Progressive Acorns+Squirrels'
+
 ABILITIES = {
     12000: 'Ability: Dizzy',
     12001: 'Ability: Sleep',
@@ -16,7 +18,7 @@ ABILITIES = {
 
 PROGRESSIVE_COUNT = {
     'Ability: Progressive Roll': 3,
-    'Progressive Acorns+Squirrels': 2
+    PROGRESSIVE_ACORN_SQUIRREL: 2
 }
 
 TRAPS = {
@@ -27,6 +29,7 @@ TRAPS = {
 }
 TRAP_NAMES = [name[len('Trap: '):] for name in TRAPS.values()]
 
+
 MECHANISMS = {
     10000: 'Pulleys',
     10001: 'Directional Blocks',
@@ -34,7 +37,7 @@ MECHANISMS = {
     10003: 'Moon Crate',
     10004: 'Sliding Tiles',
     10005: 'Pull Down Platforms',
-    10006: 'Progressive Acorns+Squirrels',
+    10006: 'Acorns',
     10007: 'Blue Crystal Tiles',
     10008: 'Green Crystal Tiles',
     10009: 'Yellow Crystal Tiles',
@@ -62,11 +65,13 @@ CREATURES = {
     11008: 'Armadillos',
     11009: 'Goats',
     11010: 'LilyBads',
-    11011: 'Worms'
+    11011: 'Worms',
+    11012: 'Squirrels'
 }
 
 item_name_to_id: Dict[str, int] = {
-    FILLER_NAME: 1
+    FILLER_NAME: 1,
+    PROGRESSIVE_ACORN_SQUIRREL: 9000
 }
 for row in pickups_csv:
     id, name, _ = row
@@ -100,7 +105,7 @@ def classification(name: str, goals:set[str]) -> ItemClassification:
     for_full_moon = ItemClassification.progression if Goal.FULL_MOON in goals else ItemClassification.filler
 
     if name in ['Page: Engineers Tower', 'Page: Castle Power Mechanism', 'Page: Sky Dragon Puzzle Hint','Moon Fragment', 'Crown Emblem', 'Sky Emblem', 'Sea Emblem', 'Earth Emblem',
-                'Dragon Egg Crack', 'Braziers', 'Castle Power']:
+                'Dragon Egg Crack', 'Braziers', PROGRESSIVE_ACORN_SQUIRREL]:
         return ItemClassification.progression
     if name in PAGES_WITH_DIAMOND_WALL_CLUE:
             return ItemClassification.progression
