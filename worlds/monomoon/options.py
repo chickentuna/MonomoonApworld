@@ -9,8 +9,8 @@ class Goals(OptionSet):
     """
     Pick any combination of goals, they can all be performed independantly.
     - **Fix Moon:** Collect the four moon fragment items and fix the moon.
-    - **Crown**: Collect all emblems, pots, chests, and fountains, then complete the crown constellation.
-    - **Full Moon:** Collect all relics and 28 orbs and hatch the dragon.
+    - **Crown**: Activate the pots, chests, and fountains, collect all emblems, then complete the crown constellation.
+    - **Full Moon:** Collect all relics and 3 egg cracks and hatch the dragon.
     """
     valid_keys=[Goal.FIX_MOON, Goal.CROWN, Goal.FULL_MOON]
     display_name = 'Goal'
@@ -70,8 +70,8 @@ class TrapPercentage(Range):
     default = 20
 
 class RandomizePuzzles(DefaultOnToggle):
-    """ Randomize the solution for the Castle Power Switch and the Diamond Wall.
-    TODO: Engineer's tower, wand trial, melodies"""
+    """ Randomize the solution for (most) Number Puzzles, the Castle Power Switch and the Diamond Wall.
+    TODO: Engineer's tower"""
     display_name = "Randomize puzzle solutions"
 
 class RandomizePlayerPalette(Toggle):
